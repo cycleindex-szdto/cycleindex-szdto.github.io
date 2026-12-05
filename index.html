@@ -331,85 +331,101 @@
     .stat-val .u { font-size: max(12px, 0.6em); color: var(--accent); margin-left: 2px; }
     .stat-label { font-size: 13px; color: var(--muted); margin-top: 6px; letter-spacing: 0.05em; }
 
-    /* ═══════════════ 每日快照带（官方站每日 08:00 聚合，GitHub Actions 落盘）═══════════════ */
+    /* ═══════════════ 每日快照带（官方站每日 08:00 聚合，GitHub Actions 落盘）
+       三带结构：① BTC 主读数 + 市场温度（宏观） ② 六周期轮回盘矩阵（标的）
+       ③ 涨跌结构。核心视觉语言 = 0-100 情绪色带（红→橙→黄→绿），
+       与站点 gauge 同源；色值取站点五段渐变端点，不另起炉灶。 ═══════════════ */
     .snapshot-section { padding: 42px 0 10px; }
     .snapshot-band {
       background: linear-gradient(180deg, var(--surface), rgba(11, 17, 32, 0.7));
       border: 1px solid var(--border);
       border-radius: 18px;
-      padding: 24px 28px 26px;
+      padding: 24px 28px 28px;
       opacity: 0; transform: translateY(14px);
       transition: opacity 0.55s ease, transform 0.55s ease;
     }
     .snapshot-band.visible { opacity: 1; transform: none; }
     .snapshot-band[hidden] { display: none; }
     .snapshot-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
-    .snap-title { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; }
+    .snap-title { font-size: 16px; font-weight: 700; letter-spacing: 0.02em; }
     .snap-updated { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.03em; }
     .snap-live { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; }
     .snap-live:hover { text-decoration: underline; }
+    .snap-col-title { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 12px; }
 
-    /* 情绪标尺：红(恐惧) → 绿(贪婪)，光点 = BTC 当日贪恐 */
-    .gauge-wrap { margin: 30px 6px 8px; }
-    .gauge-top { position: relative; height: 34px; }
-    .gauge-value {
-      position: absolute; bottom: 0; transform: translateX(-50%);
-      font-family: var(--mono); font-size: 12px; font-weight: 700; white-space: nowrap;
-      color: var(--text); background: var(--surface-2);
-      border: 1px solid var(--border-hi); border-radius: 8px; padding: 3px 9px;
-      transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    /* ① 左：BTC 主读数（大数字 + 满宽情绪色带 + 白点）；右：五市场温度 */
+    .snap-top { display: grid; grid-template-columns: 300px 1fr; gap: 36px; margin-top: 24px; align-items: start; }
+    .snap-focus {
+      display: flex; flex-direction: column;
+      background: rgba(56, 189, 248, 0.05);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px 22px 16px;
     }
-    .gauge-bar {
-      position: relative; height: 10px; border-radius: 99px;
+    .snap-focus-label { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: 0.12em; }
+    .snap-focus-value {
+      font-family: var(--mono); font-size: 58px; line-height: 1.05; font-weight: 800;
+      letter-spacing: -0.02em; margin-top: 8px; font-variant-numeric: tabular-nums;
+    }
+    .snap-focus-grade { font-size: 13px; font-weight: 700; margin-top: 2px; }
+    .snap-focus-scale {
+      position: relative; height: 10px; border-radius: 99px; margin-top: 18px;
       background: linear-gradient(90deg, #f87171 0%, #fb923c 25%, #fbbf24 50%, #a3e635 75%, #34d399 100%);
     }
-    .gauge-dot {
+    .snap-focus-dot {
       position: absolute; top: 50%; left: 50%;
-      width: 16px; height: 16px; border-radius: 50%;
+      width: 18px; height: 18px; border-radius: 50%;
       background: #fff; border: 3px solid var(--bg);
       transform: translate(-50%, -50%);
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25), 0 0 20px rgba(255, 255, 255, 0.5);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22), 0 0 18px rgba(255, 255, 255, 0.45);
       transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .gauge-ticks { position: relative; height: 20px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
-    .gauge-ticks span { position: absolute; transform: translateX(-50%); }
-    .gauge-legend { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .snap-focus-ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 9px; }
 
-    /* 快照三列：情绪读数 / 涨跌家数 / 市场温度 */
-    .snap-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px 30px; margin-top: 26px; }
-    .snap-col-title { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 12px; }
-    .fg-mkt { font-size: 12px; color: var(--accent); font-weight: 600; margin: 12px 0 4px; }
-    .fg-mkt:first-of-type { margin-top: 0; }
-    .fg-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 4px 0; font-size: 14px;
-    }
-    .fg-name { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-    .fg-vals { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
-    .fg-vals b { font-size: 15px; font-weight: 700; }
-    .fg-vals .w { color: var(--muted); margin-left: 8px; }
-    .fg-vals em, .bd-lim em, .tp-row em { font-style: normal; font-size: 11px; color: var(--muted); margin-left: 3px; }
-    .fg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
-    .dot-e0 { background: #f87171; } .dot-e1 { background: #fb923c; } .dot-e2 { background: #fbbf24; }
-    .dot-e3 { background: #a3e635; } .dot-e4 { background: #34d399; }
-
-    .bd-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 5px 0; font-size: 14px;
-    }
-    .bd-row .m { color: var(--text); }
-    .bd-row .v { font-family: var(--mono); font-size: 13px; }
-    .bd-up { color: var(--up); } .bd-down { color: var(--down); }
-    .bd-lim { font-family: var(--mono); font-size: 12px; color: var(--muted); padding: 2px 0 8px; }
-
+    /* 温度行：市场名 | 轨道条(档位色填充) | 数值 | 档位词 */
+    .snap-temp-body { display: flex; flex-direction: column; justify-content: center; height: 100%; }
     .tp-row {
-      display: flex; align-items: center; justify-content: space-between;
-      padding: 5px 0; font-size: 14px;
+      display: grid; grid-template-columns: 76px 1fr 36px 68px;
+      align-items: center; gap: 14px; padding: 7px 0; font-size: 13px;
     }
-    .tp-row .m { color: var(--text); }
-    .tp-row .v { font-family: var(--mono); font-size: 15px; font-weight: 700; }
-    .tp-bar { display: inline-block; width: 62px; height: 4px; border-radius: 99px; background: rgba(148, 163, 184, 0.15); margin-left: 10px; vertical-align: 2px; overflow: hidden; }
-    .tp-bar i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+    .tp-m { color: var(--text); }
+    .tp-track { height: 7px; border-radius: 99px; background: rgba(148, 163, 184, 0.14); overflow: hidden; }
+    .tp-fill { display: block; height: 100%; border-radius: 99px; width: 0; transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .tp-v { font-family: var(--mono); font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
+    .tp-grade { font-size: 11px; font-weight: 600; text-align: right; white-space: nowrap; }
+
+    /* ② 标的情绪 · 六周期轮回盘：三市场列，列内三只 tile（环 + 名称/数值 + 六周期小字） */
+    .snap-fg-title { margin-top: 32px; }
+    .snap-fg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 30px; }
+    .fg-mkt-name { font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: 0.08em; margin: 6px 0 2px; }
+    .fg-tile {
+      display: flex; align-items: center; gap: 14px;
+      padding: 9px 0; border-top: 1px solid var(--border);
+    }
+    .fg-ring { width: 82px; height: 82px; flex-shrink: 0; }
+    .fg-info { min-width: 0; flex: 1; }
+    .fg-line1 { display: flex; align-items: baseline; gap: 9px; }
+    .fg-name { font-size: 14px; font-weight: 600; color: var(--text); flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fg-val { font-family: var(--mono); font-size: 23px; font-weight: 700; font-variant-numeric: tabular-nums; }
+    .fg-grade { font-size: 11px; font-weight: 600; white-space: nowrap; max-width: 96px; overflow: hidden; text-overflow: ellipsis; }
+    .fg-periods { display: flex; flex-wrap: wrap; gap: 2px 10px; font-family: var(--mono); font-size: 10px; color: var(--muted); margin-top: 5px; letter-spacing: 0.02em; }
+    .fg-periods .fg-p { white-space: nowrap; }
+    .fg-periods em { font-style: normal; color: rgba(139, 152, 180, 0.65); margin-right: 4px; }
+
+    /* ③ 涨跌结构：市场名 | 涨跌数字 | 双向分裂条（绿涨左 / 红跌右） */
+    .snap-bd-title { margin-top: 32px; }
+    .bd-row {
+      display: grid; grid-template-columns: 64px 106px 1fr;
+      align-items: center; gap: 14px; padding: 7px 0; font-size: 13px;
+    }
+    .bd-m { color: var(--text); }
+    .bd-nums { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+    .bd-up { color: var(--up); } .bd-down { color: var(--down); }
+    .bd-bar { display: flex; height: 8px; border-radius: 99px; overflow: hidden; background: rgba(148, 163, 184, 0.1); }
+    .bd-bar i { display: block; height: 100%; width: 0; transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
+    .bd-bar .u { background: var(--up); }
+    .bd-bar .d { background: var(--down); }
+    .bd-lim { font-family: var(--mono); font-size: 11px; color: var(--muted); padding: 0 0 6px 78px; }
 
     /* ═══════════════ 迭代历程（与官方站关于页同源）═══════════════ */
     .tl-section { padding: 66px 28px 40px; max-width: 860px; }
@@ -652,12 +668,19 @@
 
     /* ═══════════════ 响应式 ═══════════════ */
     @media (max-width: 960px) {
-      .snap-grid { grid-template-columns: 1fr 1fr; }
+      .snap-top { grid-template-columns: 1fr; gap: 22px; }
+      .snap-focus-scale { margin-top: 18px; }
+      .snap-fg-grid { grid-template-columns: 1fr 1fr; }
+      .bd-row { grid-template-columns: 64px 106px 1fr; }
     }
     @media (max-width: 540px) {
-      .snapshot-band { padding: 20px 18px 22px; }
+      .snapshot-band { padding: 20px 16px 22px; }
       .snap-live { margin-left: 0; }
-      .snap-grid { grid-template-columns: 1fr; gap: 20px; }
+      .snap-fg-grid { grid-template-columns: 1fr; gap: 0; }
+      .snap-focus-value { font-size: 46px; }
+      .fg-periods { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 14px; row-gap: 2px; }
+      .bd-row { grid-template-columns: 56px 96px 1fr; gap: 10px; }
+      .tp-row { grid-template-columns: 62px 1fr 32px 62px; gap: 10px; }
     }
 
     @media (max-width: 960px) {
@@ -759,33 +782,34 @@
         <a class="snap-live" href="https://www.szdto.xyz/" target="_blank" rel="noopener" data-i18n="snap.live">查看实时数据 ↗</a>
       </div>
 
-      <div class="gauge-wrap" aria-hidden="true">
-        <div class="gauge-top"><span class="gauge-value" id="snapGaugeValue">BTC —</span></div>
-        <div class="gauge-bar"><span class="gauge-dot" id="snapGaugeDot" style="left:50%"></span></div>
-        <div class="gauge-ticks">
-          <span style="left:0%">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100</span>
+      <!-- ① 宏观层：BTC 主读数 + 全球市场温度 -->
+      <div class="snap-top">
+        <div class="snap-focus">
+          <span class="snap-focus-label">BTC · <span data-i18n="snap.fgLabel">恐惧贪婪</span></span>
+          <span class="snap-focus-value" id="snapGaugeValue">—</span>
+          <span class="snap-focus-grade" id="snapGaugeGrade">—</span>
+          <div class="snap-focus-scale" aria-hidden="true">
+            <span class="snap-focus-dot" id="snapGaugeDot" style="left:50%"></span>
+          </div>
+          <div class="snap-focus-ends">
+            <span data-i18n="snap.fear">恐惧</span>
+            <span>50</span>
+            <span data-i18n="snap.greed">贪婪</span>
+          </div>
         </div>
-        <div class="gauge-legend">
-          <span data-i18n="snap.fear">恐惧</span>
-          <span data-i18n="snap.neutral">中性</span>
-          <span data-i18n="snap.greed">贪婪</span>
-        </div>
-      </div>
-
-      <div class="snap-grid">
-        <div>
-          <div class="snap-col-title" data-i18n="snap.fg">情绪读数 · 恐惧贪婪</div>
-          <div id="snapFg"></div>
-        </div>
-        <div>
-          <div class="snap-col-title" data-i18n="snap.breadth">涨跌家数</div>
-          <div id="snapBreadth"></div>
-        </div>
-        <div>
-          <div class="snap-col-title" data-i18n="snap.temp">市场温度</div>
+        <div class="snap-temp-body">
+          <div class="snap-col-title" data-i18n="snap.temp">全球市场温度</div>
           <div id="snapTemp"></div>
         </div>
       </div>
+
+      <!-- ② 标的层：六周期轮回盘矩阵（30m/1h/2h/4h/1d/1w） -->
+      <div class="snap-col-title snap-fg-title" data-i18n="snap.fg">标的情绪 · 六周期轮回盘</div>
+      <div class="snap-fg-grid" id="snapFg"></div>
+
+      <!-- ③ 宽度层：涨跌结构双向条 -->
+      <div class="snap-col-title snap-bd-title" data-i18n="snap.breadth">涨跌结构</div>
+      <div id="snapBreadth"></div>
     </div>
   </section>
 
@@ -1120,9 +1144,10 @@
         'snap.fear': "Fear",
         'snap.neutral': "Neutral",
         'snap.greed': "Greed",
-        'snap.fg': "Sentiment · Fear & Greed",
+        'snap.fgLabel': "Fear & Greed",
+        'snap.fg': "Sentiment · Six-period cycle board",
         'snap.breadth': "Breadth",
-        'snap.temp': "Market temperature",
+        'snap.temp': "Global market temperature",
         'snap.mUS': "US",
         'snap.mHK': "HK",
         'snap.mCN': "A-shares",
@@ -1240,9 +1265,10 @@
         'snap.fear': "恐懼",
         'snap.neutral': "中性",
         'snap.greed': "貪婪",
-        'snap.fg': "情緒讀數 · 恐懼貪婪",
-        'snap.breadth': "漲跌家數",
-        'snap.temp': "市場溫度",
+        'snap.fgLabel': "恐懼貪婪",
+        'snap.fg': "標的情緒 · 六週期輪迴盤",
+        'snap.breadth': "漲跌結構",
+        'snap.temp': "全球市場溫度",
         'snap.mUS': "美股",
         'snap.mHK': "港股",
         'snap.mCN': "A 股",
@@ -1377,12 +1403,51 @@
       }
       /* 贪恐五档（与官网口径一致）：0-24 极恐 · 25-44 恐惧 · 45-55 中性 · 56-75 贪婪 · 76-100 极贪 */
       function lvl(v) { return v <= 24 ? 0 : v <= 44 ? 1 : v <= 55 ? 2 : v <= 75 ? 3 : 4; }
+      /* 五档色 = 站点色带渐变端点色（与主读数标尺/温度条同源，不另立色板） */
+      var GRADE_COLORS = ['#f87171', '#fb923c', '#fbbf24', '#a3e635', '#34d399'];
+      function gradeColor(v) { return GRADE_COLORS[lvl(v)]; }
       function nameOf(it) {
         var l = lang();
         return l === 'en' ? it.name_en : (l === 'zh-tw' ? it.name_zh_tw : it.name_zh_cn);
       }
       function esc(s) { return String(s).replace(/[&<>"']/g, function (c) {
         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+      /* 六周期口径：与主站股票轮回盘一致（IndexCard: 30m/1h/2h/4h/1d/1w） */
+      var RING_PERIODS = [
+        ['30m', 'g_30m'], ['1h', 'g_1h'], ['2h', 'g_2h'],
+        ['4h', 'g_4h'], ['1d', 'g_1d'], ['1w', 'g_1w']
+      ];
+
+      /* 迷你轮回盘（手写 SVG，零依赖）：六个 60° 扇区，径向条从内圈向外生长，
+         条长 = 贪恐值 / 110（与主站 RadialBar domain [0,110] 同口径）；
+         周期缺失时不画条、只留轨道——兼容只有 1d/1w 的旧快照数据。 */
+      function ringSVG(it) {
+        var INNER = 16, OUTER = 46, W = 13, span = OUTER - INNER;
+        var parts = '';
+        RING_PERIODS.forEach(function (p, i) {
+          var v = it[p[1]];
+          var track = '<rect x="43.5" y="' + (50 - OUTER) + '" width="' + W + '" height="' + span
+            + '" rx="4" fill="rgba(148,163,184,0.18)"/>';
+          var bar = '';
+          if (typeof v === 'number') {
+            var len = Math.max(1.5, Math.min(110, v) / 110 * span);
+            bar = '<rect x="43.5" y="' + (50 - INNER - len) + '" width="' + W + '" height="' + len
+              + '" rx="' + Math.min(4, len / 2) + '" fill="' + gradeColor(v) + '"/>';
+          }
+          parts += '<g transform="rotate(' + (i * 60) + ' 50 50)">' + track + bar + '</g>';
+        });
+        return '<svg class="fg-ring" viewBox="0 0 100 100" aria-hidden="true">' + parts + '</svg>';
+      }
+
+      /* 六周期小字行：形在环上，值在字上（82px 环放不下周期标签）。
+         每组一个 span——窄屏换行时组不拆开（避免 "1w 66" 的 66 单独掉行） */
+      function periodsText(it) {
+        return RING_PERIODS.map(function (p) {
+          var v = it[p[1]];
+          return '<span class="fg-p"><em>' + p[0] + '</em>' + (typeof v === 'number' ? Math.round(v) : '–') + '</span>';
+        }).join('');
+      }
 
       function render() {
         if (!SNAP) return;
@@ -1394,65 +1459,82 @@
           updated.textContent = d.updated_at.slice(0, 16).replace('T', ' ') + ' (UTC+8)';
         }
 
-        /* 标尺光点：BTC 当日贪恐（单值最有传播口径，业界 Fear & Greed 惯例） */
+        /* ① BTC 主读数：大数字 + 档位词 + 标尺光点（业界 Fear & Greed 惯用口径） */
         var btc = d.temperature && d.temperature.CRYPTO;
         var dot = document.getElementById('snapGaugeDot');
-        var val = document.getElementById('snapGaugeValue');
-        if (dot && val && typeof btc === 'number') {
-          dot.style.left = Math.max(1, Math.min(99, btc)) + '%';
-          val.style.left = Math.max(9, Math.min(91, btc)) + '%';
-          val.textContent = 'BTC ' + btc + ' · ' + t('snap.l' + lvl(btc));
+        var valEl = document.getElementById('snapGaugeValue');
+        var gradeEl = document.getElementById('snapGaugeGrade');
+        if (typeof btc === 'number') {
+          var cc = gradeColor(btc);
+          if (dot) dot.style.left = Math.max(1, Math.min(99, btc)) + '%';
+          if (valEl) { valEl.textContent = btc; valEl.style.color = cc; }
+          if (gradeEl) { gradeEl.textContent = t('snap.l' + lvl(btc)); gradeEl.style.color = cc; }
         }
 
-        /* 情绪读数：三市场 × 各 3 只（1d 主值 + 1w 次值） */
-        var fgEl = document.getElementById('snapFg');
-        if (fgEl && d.fear_greed) {
-          var mkts = ['US', 'HK', 'CN'], html = '';
-          mkts.forEach(function (m) {
-            var items = d.fear_greed[m] || [];
-            if (!items.length) return;
-            html += '<div class="fg-mkt">' + esc(t('snap.m' + m)) + '</div>';
-            items.forEach(function (it) {
-              if (typeof it.g_1d !== 'number') return;
-              var w = typeof it.g_1w === 'number' ? Math.round(it.g_1w) : '—';
-              html += '<div class="fg-row"><span class="fg-name">'
-                + '<span class="fg-dot dot-e' + lvl(it.g_1d) + '"></span>' + esc(nameOf(it))
-                + '</span><span class="fg-vals"><b>' + Math.round(it.g_1d) + '</b><em>1d</em>'
-                + '<span class="w">' + w + '</span><em>1w</em></span></div>';
-            });
-          });
-          fgEl.innerHTML = html;
-        }
-
-        /* 涨跌家数：CN（含涨跌停）/ HK / US */
-        var bdEl = document.getElementById('snapBreadth');
-        if (bdEl && d.breadth) {
-          var bm = ['CN', 'HK', 'US'], out = '';
-          bm.forEach(function (m) {
-            var b = d.breadth[m];
-            if (!b) return;
-            out += '<div class="bd-row"><span class="m">' + esc(t('snap.m' + m)) + '</span>'
-              + '<span class="v"><span class="bd-up">↑' + b.up + '</span>&nbsp;&nbsp;<span class="bd-down">↓' + b.down + '</span></span></div>';
-            if (m === 'CN' && (b.limit_up != null || b.limit_down != null)) {
-              out += '<div class="bd-lim">' + esc(t('snap.limUp')) + ' ' + (b.limit_up != null ? b.limit_up : '—')
-                + ' · ' + esc(t('snap.limDown')) + ' ' + (b.limit_down != null ? b.limit_down : '—') + '</div>';
-            }
-          });
-          bdEl.innerHTML = out;
-        }
-
-        /* 市场温度：五市场数值 + 位置条 */
+        /* ② 市场温度：五行 = 名称 | 档位色填充条 | 数值 | 档位词 */
         var tpEl = document.getElementById('snapTemp');
         if (tpEl && d.temperature) {
           var tm = ['US', 'HK', 'SG', 'CN', 'CRYPTO'], o = '';
           tm.forEach(function (m) {
             var v = d.temperature[m];
             if (typeof v !== 'number') return;
-            o += '<div class="tp-row"><span class="m">' + esc(t('snap.m' + m)) + '</span>'
-              + '<span class="v">' + v
-              + '<span class="tp-bar"><i style="width:' + Math.max(2, Math.min(100, v)) + '%"></i></span></span></div>';
+            var c2 = gradeColor(v);
+            o += '<div class="tp-row">'
+              + '<span class="tp-m">' + esc(t('snap.m' + m)) + '</span>'
+              + '<span class="tp-track"><i class="tp-fill" style="width:' + Math.max(2, Math.min(100, v))
+              + '%;background:' + c2 + '"></i></span>'
+              + '<span class="tp-v" style="color:' + c2 + '">' + v + '</span>'
+              + '<span class="tp-grade" style="color:' + c2 + '">' + esc(t('snap.l' + lvl(v))) + '</span>'
+              + '</div>';
           });
           tpEl.innerHTML = o;
+        }
+
+        /* ③ 标的情绪：三市场列，每列前三只 tile（环 + 1d 主值 + 六周期小字） */
+        var fgEl = document.getElementById('snapFg');
+        if (fgEl && d.fear_greed) {
+          var mkts = ['US', 'HK', 'CN'], html = '';
+          mkts.forEach(function (m) {
+            var items = d.fear_greed[m] || [];
+            if (!items.length) return;
+            html += '<div class="fg-mkt"><div class="fg-mkt-name">' + esc(t('snap.m' + m)) + '</div>';
+            items.forEach(function (it) {
+              if (typeof it.g_1d !== 'number') return;
+              var c3 = gradeColor(it.g_1d);
+              html += '<div class="fg-tile">' + ringSVG(it)
+                + '<div class="fg-info">'
+                + '<div class="fg-line1"><span class="fg-name">' + esc(nameOf(it)) + '</span>'
+                + '<span class="fg-val" style="color:' + c3 + '">' + Math.round(it.g_1d) + '</span>'
+                + '<span class="fg-grade" style="color:' + c3 + '">' + esc(t('snap.l' + lvl(it.g_1d))) + '</span></div>'
+                + '<div class="fg-periods">' + periodsText(it) + '</div>'
+                + '</div></div>';
+            });
+            html += '</div>';
+          });
+          fgEl.innerHTML = html;
+        }
+
+        /* ④ 涨跌结构：绿涨左 / 红跌右的双向分裂条，长度即比例 */
+        var bdEl = document.getElementById('snapBreadth');
+        if (bdEl && d.breadth) {
+          var bm = ['CN', 'HK', 'US'], bout = '';
+          bm.forEach(function (m) {
+            var b = d.breadth[m];
+            if (!b) return;
+            var total = (b.up || 0) + (b.down || 0);
+            var upPct = total > 0 ? (b.up / total * 100) : 50;
+            bout += '<div class="bd-row">'
+              + '<span class="bd-m">' + esc(t('snap.m' + m)) + '</span>'
+              + '<span class="bd-nums"><span class="bd-up">↑' + b.up + '</span> <span class="bd-down">↓' + b.down + '</span></span>'
+              + '<span class="bd-bar"><i class="u" style="width:' + upPct.toFixed(1) + '%"></i>'
+              + '<i class="d" style="width:' + (100 - upPct).toFixed(1) + '%"></i></span>'
+              + '</div>';
+            if (m === 'CN' && (b.limit_up != null || b.limit_down != null)) {
+              bout += '<div class="bd-lim">' + esc(t('snap.limUp')) + ' ' + (b.limit_up != null ? b.limit_up : '—')
+                + ' · ' + esc(t('snap.limDown')) + ' ' + (b.limit_down != null ? b.limit_down : '—') + '</div>';
+            }
+          });
+          bdEl.innerHTML = bout;
         }
       }
 
