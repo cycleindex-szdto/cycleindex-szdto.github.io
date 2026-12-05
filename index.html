@@ -428,7 +428,8 @@
     .bd-lim { font-family: var(--mono); font-size: 11px; color: var(--muted); padding: 0 0 6px 78px; }
 
     /* ═══════════════ 迭代历程（与官方站关于页同源）═══════════════ */
-    .tl-section { padding: 66px 28px 40px; max-width: 860px; }
+    /* max-width 是阅读行宽约束，必须配 margin auto 居中——否则整块贴左、右侧留空 */
+    .tl-section { padding: 66px 28px 40px; max-width: 860px; margin: 0 auto; }
     .tl-era-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; margin: 30px 0 10px; }
     .tl-era-title:first-of-type { margin-top: 0; }
     .tl-row {
@@ -1168,6 +1169,7 @@
         's3l': "Sentiment windows · 30m to 1w",
         's4u': "languages",
         's4l': "Simplified · Traditional · English",
+        'tl.title': "Milestones",
         'tl.sub': "From a single sentiment tool to a multi-market research terminal",
         'tl.e1': "2026 H2 · Multi-Market Terminal",
         'tl.e2': "2026 H1 · Stock Markets & Research",
@@ -1291,6 +1293,7 @@
         's3l': "情緒週期 · 30m 至 1w",
         's4u': "語言",
         's4l': "簡體 · 繁體 · English",
+        'tl.title': "迭代歷程",
         'tl.sub': "從單一情緒工具到多市場研究終端",
         'tl.e1': "2026 下半年 · 多市場終端化",
         'tl.e2': "2026 上半年 · 股票市場與研究體系",
