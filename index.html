@@ -1068,11 +1068,14 @@
         ZH[el.getAttribute('data-i18n-alt')] = el.getAttribute('alt');
       });
 
-      /* 快照带动态键（JS 渲染，不在 DOM 中，DOM 快照收集不到）：市场名 + 贪恐五档 */
+      /* 快照带动态键（JS 渲染，不在 DOM 中，DOM 快照收集不到）：市场名 + 贪恐五档
+         + 涨跌结构脚注（A 股停板 / 港美强势，缺键时中文会只剩裸数字） */
       var zhSnapshot = {
         'snap.mUS': '美股', 'snap.mHK': '港股', 'snap.mCN': 'A 股',
         'snap.mSG': '新加坡', 'snap.mCRYPTO': '加密货币',
-        'snap.l0': '极恐', 'snap.l1': '恐惧', 'snap.l2': '中性', 'snap.l3': '贪婪', 'snap.l4': '极贪'
+        'snap.l0': '极恐', 'snap.l1': '恐惧', 'snap.l2': '中性', 'snap.l3': '贪婪', 'snap.l4': '极贪',
+        'snap.limUp': '涨停', 'snap.limDown': '跌停',
+        'snap.bigUp': '大涨 ≥10%', 'snap.bigDown': '大跌 ≤-10%'
       };
       Object.keys(zhSnapshot).forEach(function (k) { ZH[k] = zhSnapshot[k]; });
 
@@ -1155,6 +1158,8 @@
         'snap.mCRYPTO': "Crypto",
         'snap.limUp': "limit up",
         'snap.limDown': "limit down",
+        'snap.bigUp': "Gain ≥10%",
+        'snap.bigDown': "Loss ≤-10%",
         'snap.l0': "Extreme Fear",
         'snap.l1': "Fear",
         'snap.l2': "Neutral",
@@ -1276,6 +1281,8 @@
         'snap.mCRYPTO': "加密貨幣",
         'snap.limUp': "漲停",
         'snap.limDown': "跌停",
+        'snap.bigUp': "大漲 ≥10%",
+        'snap.bigDown': "大跌 ≤-10%",
         'snap.l0': "極恐",
         'snap.l1': "恐懼",
         'snap.l2': "中性",
@@ -1529,10 +1536,18 @@
               + '<span class="bd-bar"><i class="u" style="width:' + upPct.toFixed(1) + '%"></i>'
               + '<i class="d" style="width:' + (100 - upPct).toFixed(1) + '%"></i></span>'
               + '</div>';
-            if (m === 'CN' && (b.limit_up != null || b.limit_down != null)) {
-              bout += '<div class="bd-lim">' + esc(t('snap.limUp')) + ' ' + (b.limit_up != null ? b.limit_up : '—')
-                + ' · ' + esc(t('snap.limDown')) + ' ' + (b.limit_down != null ? b.limit_down : '—') + '</div>';
+            /* 脚注按市场口径：A 股看停板（涨停/跌停，按板块规则判定）；
+               港美无停板制度，看强势家数（涨/跌幅超过 10%，与主站"强势"徽标同口径）。
+               旧快照无 up_gt10 字段时港美不显示脚注（前端兼容降级）。 */
+            var note = '';
+            if (b.limit_up != null || b.limit_down != null) {
+              note = esc(t('snap.limUp')) + ' ' + (b.limit_up != null ? b.limit_up : '—')
+                + ' · ' + esc(t('snap.limDown')) + ' ' + (b.limit_down != null ? b.limit_down : '—');
+            } else if (typeof b.up_gt10 === 'number' && typeof b.down_gt10 === 'number') {
+              note = esc(t('snap.bigUp')) + ' ' + b.up_gt10
+                + ' · ' + esc(t('snap.bigDown')) + ' ' + b.down_gt10;
             }
+            if (note) bout += '<div class="bd-lim">' + note + '</div>';
           });
           bdEl.innerHTML = bout;
         }
