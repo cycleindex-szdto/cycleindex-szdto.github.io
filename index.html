@@ -329,6 +329,109 @@
     .stat-val .u { font-size: max(12px, 0.6em); color: var(--accent); margin-left: 2px; }
     .stat-label { font-size: 13px; color: var(--muted); margin-top: 6px; letter-spacing: 0.05em; }
 
+    /* ═══════════════ 每日快照带（官方站每日 08:00 聚合，GitHub Actions 落盘）═══════════════ */
+    .snapshot-section { padding: 42px 0 10px; }
+    .snapshot-band {
+      background: linear-gradient(180deg, var(--surface), rgba(11, 17, 32, 0.7));
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px 28px 26px;
+      opacity: 0; transform: translateY(14px);
+      transition: opacity 0.55s ease, transform 0.55s ease;
+    }
+    .snapshot-band.visible { opacity: 1; transform: none; }
+    .snapshot-band[hidden] { display: none; }
+    .snapshot-head { display: flex; align-items: baseline; gap: 14px; flex-wrap: wrap; }
+    .snap-title { font-size: 15px; font-weight: 700; letter-spacing: 0.02em; }
+    .snap-updated { font-family: var(--mono); font-size: 12px; color: var(--muted); letter-spacing: 0.03em; }
+    .snap-live { margin-left: auto; font-size: 13px; font-weight: 600; color: var(--accent); text-decoration: none; }
+    .snap-live:hover { text-decoration: underline; }
+
+    /* 情绪标尺：红(恐惧) → 绿(贪婪)，光点 = BTC 当日贪恐 */
+    .gauge-wrap { margin: 30px 6px 8px; }
+    .gauge-top { position: relative; height: 34px; }
+    .gauge-value {
+      position: absolute; bottom: 0; transform: translateX(-50%);
+      font-family: var(--mono); font-size: 12px; font-weight: 700; white-space: nowrap;
+      color: var(--text); background: var(--surface-2);
+      border: 1px solid var(--border-hi); border-radius: 8px; padding: 3px 9px;
+      transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gauge-bar {
+      position: relative; height: 10px; border-radius: 99px;
+      background: linear-gradient(90deg, #f87171 0%, #fb923c 25%, #fbbf24 50%, #a3e635 75%, #34d399 100%);
+    }
+    .gauge-dot {
+      position: absolute; top: 50%; left: 50%;
+      width: 16px; height: 16px; border-radius: 50%;
+      background: #fff; border: 3px solid var(--bg);
+      transform: translate(-50%, -50%);
+      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.25), 0 0 20px rgba(255, 255, 255, 0.5);
+      transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .gauge-ticks { position: relative; height: 20px; font-family: var(--mono); font-size: 11px; color: var(--muted); }
+    .gauge-ticks span { position: absolute; transform: translateX(-50%); }
+    .gauge-legend { display: flex; justify-content: space-between; font-size: 12px; color: var(--muted); margin-top: 6px; }
+
+    /* 快照三列：情绪读数 / 涨跌家数 / 市场温度 */
+    .snap-grid { display: grid; grid-template-columns: 1.3fr 1fr 1fr; gap: 8px 30px; margin-top: 26px; }
+    .snap-col-title { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 12px; }
+    .fg-mkt { font-size: 12px; color: var(--accent); font-weight: 600; margin: 12px 0 4px; }
+    .fg-mkt:first-of-type { margin-top: 0; }
+    .fg-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 4px 0; font-size: 14px;
+    }
+    .fg-name { color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .fg-vals { font-family: var(--mono); font-size: 13px; white-space: nowrap; }
+    .fg-vals b { font-size: 15px; font-weight: 700; }
+    .fg-vals .w { color: var(--muted); margin-left: 8px; }
+    .fg-vals em, .bd-lim em, .tp-row em { font-style: normal; font-size: 11px; color: var(--muted); margin-left: 3px; }
+    .fg-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 8px; vertical-align: 1px; }
+    .dot-e0 { background: #f87171; } .dot-e1 { background: #fb923c; } .dot-e2 { background: #fbbf24; }
+    .dot-e3 { background: #a3e635; } .dot-e4 { background: #34d399; }
+
+    .bd-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 5px 0; font-size: 14px;
+    }
+    .bd-row .m { color: var(--text); }
+    .bd-row .v { font-family: var(--mono); font-size: 13px; }
+    .bd-up { color: var(--up); } .bd-down { color: var(--down); }
+    .bd-lim { font-family: var(--mono); font-size: 12px; color: var(--muted); padding: 2px 0 8px; }
+
+    .tp-row {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 5px 0; font-size: 14px;
+    }
+    .tp-row .m { color: var(--text); }
+    .tp-row .v { font-family: var(--mono); font-size: 15px; font-weight: 700; }
+    .tp-bar { display: inline-block; width: 62px; height: 4px; border-radius: 99px; background: rgba(148, 163, 184, 0.15); margin-left: 10px; vertical-align: 2px; overflow: hidden; }
+    .tp-bar i { display: block; height: 100%; border-radius: 99px; background: var(--accent); }
+
+    /* ═══════════════ 迭代历程（与官方站关于页同源）═══════════════ */
+    .tl-section { padding: 66px 28px 40px; max-width: 860px; }
+    .tl-era-title { font-size: 13px; font-weight: 700; color: var(--accent); letter-spacing: 0.08em; margin: 30px 0 10px; }
+    .tl-era-title:first-of-type { margin-top: 0; }
+    .tl-row {
+      position: relative; display: flex; gap: 16px; align-items: flex-start;
+      padding: 9px 0 9px 20px;
+    }
+    .tl-row::before {
+      content: ""; position: absolute; left: 3px; top: 0; bottom: 0;
+      width: 1px; background: var(--border);
+    }
+    .tl-row:first-child::before { top: 14px; }
+    .tl-row:last-child::before { bottom: auto; height: 14px; }
+    .tl-node {
+      position: absolute; left: 0; top: 14px;
+      width: 7px; height: 7px; border-radius: 50%;
+      background: var(--accent); box-shadow: 0 0 8px rgba(56, 189, 248, 0.6);
+    }
+    .tl-date { font-family: var(--mono); font-size: 12px; color: var(--muted); padding-top: 3px; min-width: 62px; }
+    .tl-content h4 { font-size: 15px; font-weight: 600; }
+    .tl-content p { font-size: 13px; color: var(--muted); margin-top: 3px; line-height: 1.6; }
+
     /* ═══════════════ 画廊区 ═══════════════ */
     .gallery-section { padding: 88px 0 30px; }
 
@@ -547,6 +650,15 @@
 
     /* ═══════════════ 响应式 ═══════════════ */
     @media (max-width: 960px) {
+      .snap-grid { grid-template-columns: 1fr 1fr; }
+    }
+    @media (max-width: 540px) {
+      .snapshot-band { padding: 20px 18px 22px; }
+      .snap-live { margin-left: 0; }
+      .snap-grid { grid-template-columns: 1fr; gap: 20px; }
+    }
+
+    @media (max-width: 960px) {
       .gallery { grid-template-columns: 1fr; }
       .stats-grid { grid-template-columns: repeat(2, 1fr); }
       .stat:nth-child(3) { border-left: none; }
@@ -639,24 +751,63 @@
     </div>
   </header>
 
+  <!-- ═══ 每日快照带（data/snapshot.json 由 GitHub Actions 每日 08:00 拉官方站聚合落盘）═══ -->
+  <section class="snapshot-section wrap" id="snapshot" aria-label="每日市场快照">
+    <div class="snapshot-band" id="snapBand" hidden>
+      <div class="snapshot-head">
+        <span class="snap-title" data-i18n="snap.title">每日快照</span>
+        <span class="snap-updated"><span data-i18n="snap.asof">数据截至</span> <span id="snapUpdated">—</span></span>
+        <a class="snap-live" href="https://www.szdto.xyz/" target="_blank" rel="noopener" data-i18n="snap.live">查看实时数据 ↗</a>
+      </div>
+
+      <div class="gauge-wrap" aria-hidden="true">
+        <div class="gauge-top"><span class="gauge-value" id="snapGaugeValue">BTC —</span></div>
+        <div class="gauge-bar"><span class="gauge-dot" id="snapGaugeDot" style="left:50%"></span></div>
+        <div class="gauge-ticks">
+          <span style="left:0%">0</span><span style="left:25%">25</span><span style="left:50%">50</span><span style="left:75%">75</span><span style="left:100%">100</span>
+        </div>
+        <div class="gauge-legend">
+          <span data-i18n="snap.fear">恐惧</span>
+          <span data-i18n="snap.neutral">中性</span>
+          <span data-i18n="snap.greed">贪婪</span>
+        </div>
+      </div>
+
+      <div class="snap-grid">
+        <div>
+          <div class="snap-col-title" data-i18n="snap.fg">情绪读数 · 恐惧贪婪</div>
+          <div id="snapFg"></div>
+        </div>
+        <div>
+          <div class="snap-col-title" data-i18n="snap.breadth">涨跌家数</div>
+          <div id="snapBreadth"></div>
+        </div>
+        <div>
+          <div class="snap-col-title" data-i18n="snap.temp">市场温度</div>
+          <div id="snapTemp"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- ═══ 数据亮点条 ═══ -->
   <section class="stats" aria-label="平台亮点">
     <div class="wrap stats-grid">
       <div class="stat">
-        <div class="stat-val">4<span class="u" data-i18n="s1u">市场</span></div>
+        <div class="stat-val"><span class="num" data-n="4">4</span><span class="u" data-i18n="s1u">市场</span></div>
         <div class="stat-label" data-i18n="s1l">美股 · 港股 · A 股 · 加密货币</div>
       </div>
       <div class="stat">
-        <div class="stat-val">130<span class="u">+</span></div>
+        <div class="stat-val"><span class="num" data-n="130">130</span><span class="u">+</span></div>
         <div class="stat-label" data-i18n="s2l">行业主线强度跟踪</div>
       </div>
       <div class="stat">
-        <div class="stat-val">24<span class="u">h</span></div>
-        <div class="stat-label" data-i18n="s3l">恐惧贪婪指数实时追踪</div>
+        <div class="stat-val"><span class="num" data-n="10">10</span><span class="u">+</span></div>
+        <div class="stat-label" data-i18n="s3l">情绪周期 · 30m 至 1w</div>
       </div>
       <div class="stat">
-        <div class="stat-val">11<span class="u" data-i18n="s4u">视图</span></div>
-        <div class="stat-label" data-i18n="s4l">行情 · 情绪 · 板块 · 回测</div>
+        <div class="stat-val"><span class="num" data-n="3">3</span><span class="u" data-i18n="s4u">语言</span></div>
+        <div class="stat-label" data-i18n="s4l">简体 · 繁體 · English</div>
       </div>
     </div>
   </section>
@@ -794,6 +945,33 @@
     </div>
   </main>
 
+  <!-- ═══ 迭代历程（与官方站关于页同源，经 git 历史核实的真实里程碑）═══ -->
+  <section class="tl-section" id="timeline" aria-label="迭代历程">
+    <div class="section-head">
+      <h2 class="section-title" data-i18n="tl.title">迭代历程</h2>
+      <p class="section-sub" data-i18n="tl.sub">从单一情绪工具到多市场研究终端</p>
+    </div>
+    <div id="tlBody">
+      <h3 class="tl-era-title" data-i18n="tl.e1">2026 下半年 · 多市场终端化</h3>
+      <div class="tl-row"><span class="tl-node"></span><span class="tl-date">2026-12</span><div class="tl-content"><h4 data-i18n="tl.1t">知行堂上线</h4><p data-i18n="tl.1d">交易知识库 108 个节点完全公开，开放搜索引擎收录。</p></div></div>
+      <div class="tl-row"><span class="tl-node"></span><span class="tl-date">2026-11</span><div class="tl-content"><h4 data-i18n="tl.2t">全局搜索与轮回盘</h4><p data-i18n="tl.2d">全局搜索覆盖全站标的字典；首页轮回盘升级为多市场轮动全景。</p></div></div>
+      <div class="tl-row"><span class="tl-node"></span><span class="tl-date">2026-11</span><div class="tl-content"><h4 data-i18n="tl.3t">宽度与温度升级</h4><p data-i18n="tl.3d">市场宽度加入 A 股涨跌停与封板率口径；市场温度计实时刷新调度上线。</p></div></div>
+      <div class="tl-row"><span class="tl-node"></span><span class="tl-date">2026-10</span><div class="tl-content"><h4 data-i18n="tl.4t">主线板块上线</h4><p data-i18n="tl.4d">130+ 行业主线强度排行、强势股与行业资金画像，行业轮动一览无余。</p></div></div>
+      <div class="tl-row"><span class="tl-node"></span><span class="tl-date">2026-10</span><div class="tl-content"><h4 data-i18n="tl.5t">回测切换服务端供数</h4><p data-i18n="tl.5d">回测引擎由服务端直供任意区间历史数据，验证效率与数据深度同步升级。</p></div></div>
+      <div class="tl-row"><span class="tl-node"></span><span class="tl-date">2026-09</span><div class="tl-content"><h4 data-i18n="tl.6t">贪恐批量加载上线</h4><p data-i18n="tl.6d">视口分块批量接口替代逐标的请求，多周期贪恐列表加载大幅提速。</p></div></div>
+      <div class="tl-row"><span class="tl-node"></span><span class="tl-date">2026-08</span><div class="tl-content"><h4 data-i18n="tl.7t">自选与行情终端深化</h4><p data-i18n="tl.7d">自选标签分组管理、标的详情页分析能力增强。</p></div></div>
+      <h3 class="tl-era-title" data-i18n="tl.e2">2026 上半年 · 股票市场与研究体系</h3>
+      <div class="tl-row"><span class="tl-node"></span><span class="tl-date">2026-05</span><div class="tl-content"><h4 data-i18n="tl.8t">品牌统一</h4><p data-i18n="tl.8d">站点品牌统一为“轮回指数 SZDTo”，确立多市场情绪量化终端定位。</p></div></div>
+      <div class="tl-row"><span class="tl-node"></span><span class="tl-date">2026-03</span><div class="tl-content"><h4 data-i18n="tl.9t">股票研究深化</h4><p data-i18n="tl.9d">研究面板与数据体系持续扩展。</p></div></div>
+      <div class="tl-row"><span class="tl-node"></span><span class="tl-date">2026-01</span><div class="tl-content"><h4 data-i18n="tl.10t">股票市场上线</h4><p data-i18n="tl.10d">股票行情 K 线与市场温度接入，覆盖 A 股、港股、美股。</p></div></div>
+      <h3 class="tl-era-title" data-i18n="tl.e3">2025 · 起步与打磨</h3>
+      <div class="tl-row"><span class="tl-node"></span><span class="tl-date">2025-12</span><div class="tl-content"><h4 data-i18n="tl.11t">贪恐交互优化</h4><p data-i18n="tl.11d">贪恐数据与界面交互体系化完善。</p></div></div>
+      <div class="tl-row"><span class="tl-node"></span><span class="tl-date">2025-09</span><div class="tl-content"><h4 data-i18n="tl.12t">自选列表上线</h4><p data-i18n="tl.12d">个人盯盘清单与跨端同步能力落地。</p></div></div>
+      <div class="tl-row"><span class="tl-node"></span><span class="tl-date">2025-06</span><div class="tl-content"><h4 data-i18n="tl.13t">账户与国际化</h4><p data-i18n="tl.13d">账户登录、多语言界面与移动端适配上线。</p></div></div>
+      <div class="tl-row"><span class="tl-node"></span><span class="tl-date">2025-02</span><div class="tl-content"><h4 data-i18n="tl.14t">雏形诞生</h4><p data-i18n="tl.14d">贪恐指数、K 线图与回测模块的原型实现。</p></div></div>
+    </div>
+  </section>
+
   <!-- ═══ FAQ（常见问题）═══ -->
   <section class="faq-section wrap" id="faq">
     <div class="section-head">
@@ -867,6 +1045,14 @@
         ZH[el.getAttribute('data-i18n-alt')] = el.getAttribute('alt');
       });
 
+      /* 快照带动态键（JS 渲染，不在 DOM 中，DOM 快照收集不到）：市场名 + 贪恐五档 */
+      var zhSnapshot = {
+        'snap.mUS': '美股', 'snap.mHK': '港股', 'snap.mCN': 'A 股',
+        'snap.mSG': '新加坡', 'snap.mCRYPTO': '加密货币',
+        'snap.l0': '极恐', 'snap.l1': '恐惧', 'snap.l2': '中性', 'snap.l3': '贪婪', 'snap.l4': '极贪'
+      };
+      Object.keys(zhSnapshot).forEach(function (k) { ZH[k] = zhSnapshot[k]; });
+
       var EN = {
         'title': 'SZDTo Cycle Index — Market Sentiment Quant Terminal',
         'brand': 'SZDTo',
@@ -879,8 +1065,6 @@
         'hero.cta2': 'Explore Features',
         's1u': 'Markets', 's1l': 'US · HK · CN · Crypto',
         's2l': 'Industry mainline tracking',
-        's3l': 'Live fear & greed index',
-        's4u': 'Views', 's4l': 'Quotes · Sentiment · Sectors · Backtest',
         'sec.title': 'Terminal Modules',
         'sec.desc': 'Real product screenshots · Click any to enlarge',
         'zoom': '⤢ Zoom',
@@ -930,7 +1114,63 @@
         'c8alt': 'Global search modal with cross-market results',
         'c9alt': 'Market temperature gauge with factor cards and history trend',
         'c10alt': 'Market breadth: advance/decline indicator cards and trend chart',
-        'c11alt': 'Strategy backtest records with signal states and PnL'
+        'c11alt': 'Strategy backtest records with signal states and PnL',
+        'snap.title': "Daily snapshot",
+        'snap.asof': "as of",
+        'snap.live': "Live data ↗",
+        'snap.fear': "Fear",
+        'snap.neutral': "Neutral",
+        'snap.greed': "Greed",
+        'snap.fg': "Sentiment · Fear & Greed",
+        'snap.breadth': "Breadth",
+        'snap.temp': "Market temperature",
+        'snap.mUS': "US",
+        'snap.mHK': "HK",
+        'snap.mCN': "A-shares",
+        'snap.mSG': "Singapore",
+        'snap.mCRYPTO': "Crypto",
+        'snap.limUp': "limit up",
+        'snap.limDown': "limit down",
+        'snap.l0': "Extreme Fear",
+        'snap.l1': "Fear",
+        'snap.l2': "Neutral",
+        'snap.l3': "Greed",
+        'snap.l4': "Extreme Greed",
+        's3l': "Sentiment windows · 30m to 1w",
+        's4u': "languages",
+        's4l': "Simplified · Traditional · English",
+        'tl.sub': "From a single sentiment tool to a multi-market research terminal",
+        'tl.e1': "2026 H2 · Multi-Market Terminal",
+        'tl.e2': "2026 H1 · Stock Markets & Research",
+        'tl.e3': "2025 · Inception & Polish",
+        'tl.1t': "Codex Launched",
+        'tl.1d': "The 108-node trading knowledge base is now fully public and indexable.",
+        'tl.2t': "Global Search & Cycle Board",
+        'tl.2d': "Site-wide search across all symbol dictionaries; the homepage upgraded to a multi-market rotation panorama.",
+        'tl.3t': "Breadth & Thermometer Upgrades",
+        'tl.3d': "A-share limit-up and seal-rate breadth metrics; realtime refresh scheduling for the market thermometer.",
+        'tl.4t': "Mainline Sectors Launched",
+        'tl.4d': "Mainline strength rankings across 130+ industries, strong-stock picks and industry capital profiles.",
+        'tl.5t': "Server-Side Backtesting",
+        'tl.5d': "The backtesting engine now streams any historical range directly from the server.",
+        'tl.6t': "Batched Sentiment Loading",
+        'tl.6d': "Viewport-chunked batch APIs replaced per-symbol requests, dramatically speeding up multi-timeframe lists.",
+        'tl.7t': "Watchlist & Terminal Deepening",
+        'tl.7d': "Tag-grouped watchlists and richer symbol detail pages.",
+        'tl.8t': "Brand Unification",
+        'tl.8d': "The site unified under \"SZDTo Cycle Index\", settling its multi-market sentiment terminal positioning.",
+        'tl.9t': "Stock Research Deepened",
+        'tl.9d': "Research panels and data systems continuously expanded.",
+        'tl.10t': "Stock Markets Launched",
+        'tl.10d': "Stock candles and market thermometer coverage for A-shares, HK and US markets.",
+        'tl.11t': "Sentiment UX Refinements",
+        'tl.11d': "Systematic polish of sentiment data and interactions.",
+        'tl.12t': "Watchlist Launched",
+        'tl.12d': "Personal tracking lists with cross-device sync.",
+        'tl.13t': "Accounts & i18n",
+        'tl.13d': "Sign-in, multilingual UI and mobile adaptation.",
+        'tl.14t': "The Prototype",
+        'tl.14d': "First working versions of the sentiment index, candles and backtesting.",
       };
 
       var ZH_TW = {
@@ -945,8 +1185,6 @@
         'hero.cta2': '瀏覽功能',
         's1u': '市場', 's1l': '美股 · 港股 · A 股 · 加密貨幣',
         's2l': '行業主線強度追蹤',
-        's3l': '恐懼貪婪指數即時追蹤',
-        's4u': '視圖', 's4l': '行情 · 情緒 · 板塊 · 回測',
         'sec.title': '終端功能一覽',
         'sec.desc': '真實介面實截 · 點擊任意截圖可放大查看',
         'zoom': '⤢ 放大',
@@ -996,7 +1234,63 @@
         'c8alt': '全域搜尋彈窗：輸入關鍵詞後展示股票、ETF、合約等跨市場結果',
         'c9alt': '市場溫度頁：溫度儀表盤、漲跌停結構、歷史走勢',
         'c10alt': '市場寬度頁：漲跌家數指標卡、寬度趨勢圖與歷史數據',
-        'c11alt': '策略回測頁：BTC、ETH、SOL 等回測記錄與持倉狀態、收益'
+        'c11alt': '策略回測頁：BTC、ETH、SOL 等回測記錄與持倉狀態、收益',
+        'snap.title': "每日快照",
+        'snap.asof': "數據截至",
+        'snap.live': "查看即時數據 ↗",
+        'snap.fear': "恐懼",
+        'snap.neutral': "中性",
+        'snap.greed': "貪婪",
+        'snap.fg': "情緒讀數 · 恐懼貪婪",
+        'snap.breadth': "漲跌家數",
+        'snap.temp': "市場溫度",
+        'snap.mUS': "美股",
+        'snap.mHK': "港股",
+        'snap.mCN': "A 股",
+        'snap.mSG': "新加坡",
+        'snap.mCRYPTO': "加密貨幣",
+        'snap.limUp': "漲停",
+        'snap.limDown': "跌停",
+        'snap.l0': "極恐",
+        'snap.l1': "恐懼",
+        'snap.l2': "中性",
+        'snap.l3': "貪婪",
+        'snap.l4': "極貪",
+        's3l': "情緒週期 · 30m 至 1w",
+        's4u': "語言",
+        's4l': "簡體 · 繁體 · English",
+        'tl.sub': "從單一情緒工具到多市場研究終端",
+        'tl.e1': "2026 下半年 · 多市場終端化",
+        'tl.e2': "2026 上半年 · 股票市場與研究體系",
+        'tl.e3': "2025 · 起步與打磨",
+        'tl.1t': "知行堂上線",
+        'tl.1d': "交易知識庫 108 個節點完全公開，開放搜尋引擎收錄。",
+        'tl.2t': "全域搜尋與輪迴盤",
+        'tl.2d': "全域搜尋覆蓋全站標的字典；首頁輪迴盤升級為多市場輪動全景。",
+        'tl.3t': "寬度與溫度升級",
+        'tl.3d': "市場寬度加入 A 股漲跌停與封板率口徑；市場溫度計即時刷新調度上線。",
+        'tl.4t': "主線板塊上線",
+        'tl.4d': "130+ 行業主線強度排行、強勢股與行業資金畫像，行業輪動一覽無遺。",
+        'tl.5t': "回測切換服務端供數",
+        'tl.5d': "回測引擎由服務端直供任意區間歷史數據，驗證效率與數據深度同步升級。",
+        'tl.6t': "貪恐批量載入上線",
+        'tl.6d': "視窗分塊批量介面取代逐標的請求，多週期貪恐列表載入大幅提速。",
+        'tl.7t': "自選與行情終端深化",
+        'tl.7d': "自選標籤分組管理、標的詳情頁分析能力增強。",
+        'tl.8t': "品牌統一",
+        'tl.8d': "站點品牌統一為「輪迴指數 SZDTo」，確立多市場情緒量化終端定位。",
+        'tl.9t': "股票研究深化",
+        'tl.9d': "研究面板與數據體系持續擴展。",
+        'tl.10t': "股票市場上線",
+        'tl.10d': "股票行情 K 線與市場溫度接入，覆蓋 A 股、港股、美股。",
+        'tl.11t': "貪恐互動優化",
+        'tl.11d': "貪恐數據與介面互動體系化完善。",
+        'tl.12t': "自選列表上線",
+        'tl.12d': "個人盯盤清單與跨端同步能力落地。",
+        'tl.13t': "帳戶與國際化",
+        'tl.13d': "帳戶登入、多語言介面與行動端適配上線。",
+        'tl.14t': "雛形誕生",
+        'tl.14d': "貪恐指數、K 線圖與回測模組的原型實現。",
       };
 
       function stored() {
@@ -1005,10 +1299,12 @@
       function detect() {
         var langs = navigator.languages && navigator.languages.length
           ? navigator.languages : [navigator.language || ''];
-        /* 依次匹配用户语言偏好：繁体 → 简体 → 英文兜底 */
+        /* 依次匹配用户语言偏好：繁体 → 简体 → 英文兜底
+           （繁体判定必须限定 TW/HK/MO 地区或 Hant 书面语——旧正则把 zh-CN
+           也吃进 zh-tw 分支，简体用户被显示繁体） */
         for (var i = 0; i < langs.length; i++) {
           var l = langs[i] || '';
-          if (/^zh(-(TW|HK|MO|hant))?/i.test(l)) return 'zh-tw';
+          if (/^zh[_-]?(TW|HK|MO)\b/i.test(l) || /hant/i.test(l)) return 'zh-tw';
           if (/^zh/i.test(l)) return 'zh';
         }
         return 'en';
@@ -1046,6 +1342,10 @@
           var img = card.querySelector('img');
           if (img) img.src = v;
         });
+
+        /* 暴露给每日快照渲染器：当前语言 + 取词函数 + 切换事件（零侵入现有流程） */
+        window.__szdtoI18n = { lang: lang, t: function (k) { return D[k] || ''; } };
+        try { window.dispatchEvent(new CustomEvent('szdto-lang')); } catch (e) { /* 老浏览器降级 */ }
       }
 
       apply(resolve());
@@ -1058,6 +1358,148 @@
           apply(lang);
         });
       });
+    })();
+  </script>
+
+  <script>
+    /* ═══ 每日快照：拉取本站 data/snapshot.json（GitHub Actions 每日 08:00 落盘）═══
+       失败静默保持隐藏——宁可没有快照，不显示错的数据；截至时间来自数据本身 */
+    (function () {
+      var SNAP = null, band = document.getElementById('snapBand');
+      if (!band) return;
+
+      function t(k) {
+        var i = window.__szdtoI18n;
+        return i && i.t ? i.t(k) : '';
+      }
+      function lang() {
+        var i = window.__szdtoI18n;
+        return i ? i.lang : 'zh';
+      }
+      /* 贪恐五档（与官网口径一致）：0-24 极恐 · 25-44 恐惧 · 45-55 中性 · 56-75 贪婪 · 76-100 极贪 */
+      function lvl(v) { return v <= 24 ? 0 : v <= 44 ? 1 : v <= 55 ? 2 : v <= 75 ? 3 : 4; }
+      function nameOf(it) {
+        var l = lang();
+        return l === 'en' ? it.name_en : (l === 'zh-tw' ? it.name_zh_tw : it.name_zh_cn);
+      }
+      function esc(s) { return String(s).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
+
+      function render() {
+        if (!SNAP) return;
+        var d = SNAP;
+
+        /* 头部截至时间：数据自带时间戳，宁可显示旧的，不显示错的 */
+        var updated = document.getElementById('snapUpdated');
+        if (updated && d.updated_at) {
+          updated.textContent = d.updated_at.slice(0, 16).replace('T', ' ') + ' (UTC+8)';
+        }
+
+        /* 标尺光点：BTC 当日贪恐（单值最有传播口径，业界 Fear & Greed 惯例） */
+        var btc = d.temperature && d.temperature.CRYPTO;
+        var dot = document.getElementById('snapGaugeDot');
+        var val = document.getElementById('snapGaugeValue');
+        if (dot && val && typeof btc === 'number') {
+          dot.style.left = Math.max(1, Math.min(99, btc)) + '%';
+          val.style.left = Math.max(9, Math.min(91, btc)) + '%';
+          val.textContent = 'BTC ' + btc + ' · ' + t('snap.l' + lvl(btc));
+        }
+
+        /* 情绪读数：三市场 × 各 3 只（1d 主值 + 1w 次值） */
+        var fgEl = document.getElementById('snapFg');
+        if (fgEl && d.fear_greed) {
+          var mkts = ['US', 'HK', 'CN'], html = '';
+          mkts.forEach(function (m) {
+            var items = d.fear_greed[m] || [];
+            if (!items.length) return;
+            html += '<div class="fg-mkt">' + esc(t('snap.m' + m)) + '</div>';
+            items.forEach(function (it) {
+              if (typeof it.g_1d !== 'number') return;
+              var w = typeof it.g_1w === 'number' ? Math.round(it.g_1w) : '—';
+              html += '<div class="fg-row"><span class="fg-name">'
+                + '<span class="fg-dot dot-e' + lvl(it.g_1d) + '"></span>' + esc(nameOf(it))
+                + '</span><span class="fg-vals"><b>' + Math.round(it.g_1d) + '</b><em>1d</em>'
+                + '<span class="w">' + w + '</span><em>1w</em></span></div>';
+            });
+          });
+          fgEl.innerHTML = html;
+        }
+
+        /* 涨跌家数：CN（含涨跌停）/ HK / US */
+        var bdEl = document.getElementById('snapBreadth');
+        if (bdEl && d.breadth) {
+          var bm = ['CN', 'HK', 'US'], out = '';
+          bm.forEach(function (m) {
+            var b = d.breadth[m];
+            if (!b) return;
+            out += '<div class="bd-row"><span class="m">' + esc(t('snap.m' + m)) + '</span>'
+              + '<span class="v"><span class="bd-up">↑' + b.up + '</span>&nbsp;&nbsp;<span class="bd-down">↓' + b.down + '</span></span></div>';
+            if (m === 'CN' && (b.limit_up != null || b.limit_down != null)) {
+              out += '<div class="bd-lim">' + esc(t('snap.limUp')) + ' ' + (b.limit_up != null ? b.limit_up : '—')
+                + ' · ' + esc(t('snap.limDown')) + ' ' + (b.limit_down != null ? b.limit_down : '—') + '</div>';
+            }
+          });
+          bdEl.innerHTML = out;
+        }
+
+        /* 市场温度：五市场数值 + 位置条 */
+        var tpEl = document.getElementById('snapTemp');
+        if (tpEl && d.temperature) {
+          var tm = ['US', 'HK', 'SG', 'CN', 'CRYPTO'], o = '';
+          tm.forEach(function (m) {
+            var v = d.temperature[m];
+            if (typeof v !== 'number') return;
+            o += '<div class="tp-row"><span class="m">' + esc(t('snap.m' + m)) + '</span>'
+              + '<span class="v">' + v
+              + '<span class="tp-bar"><i style="width:' + Math.max(2, Math.min(100, v)) + '%"></i></span></span></div>';
+          });
+          tpEl.innerHTML = o;
+        }
+      }
+
+      fetch('data/snapshot.json', { cache: 'no-cache' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (!j || !j.updated_at) return;
+          SNAP = j;
+          render();
+          band.hidden = false;
+          /* 入场：数据就绪即显示（不赌 IO 触发时机——内容已就位，
+             就算观察者因任何原因不回调也绝不留下看不见的区块） */
+          requestAnimationFrame(function () {
+            requestAnimationFrame(function () { band.classList.add('visible'); });
+          });
+        })
+        .catch(function () { /* 拉取失败保持隐藏：介绍页核心是功能展示，快照缺席不残缺 */ });
+
+      /* 语言切换时重渲染（市场名 / 标的名 / 档位词随语言） */
+      window.addEventListener('szdto-lang', render);
+    })();
+
+    /* ═══ 亮点条数字滚动（CountUp：进入视口一次，减弱动效偏好直接显示终值）═══ */
+    (function () {
+      var nums = document.querySelectorAll('.stat-val .num');
+      if (!nums.length) return;
+      var reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      function animate(el, target) {
+        if (reduced) { el.textContent = target; return; }
+        var t0 = performance.now(), DUR = 1200;
+        (function tick(now) {
+          var p = Math.min((now - t0) / DUR, 1);
+          var eased = 1 - Math.pow(1 - p, 3); /* ease-out cubic：先快后慢的落定感 */
+          el.textContent = Math.round(eased * target);
+          if (p < 1) requestAnimationFrame(tick);
+        })(t0);
+      }
+      var io = new IntersectionObserver(function (es, obs) {
+        es.forEach(function (e) {
+          if (!e.isIntersecting) return;
+          var el = e.target;
+          obs.unobserve(el);
+          animate(el, parseInt(el.getAttribute('data-n'), 10) || 0);
+        });
+      }, { threshold: 0.4 });
+      nums.forEach(function (el) { io.observe(el); });
     })();
   </script>
 
