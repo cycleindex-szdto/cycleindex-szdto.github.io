@@ -1,15 +1,27 @@
-# SZDTo Cycle Index · 轮回指数
+# 轮回指数 · 狩诸待To
 
-**市场情绪量化终端** — Multi-market sentiment quant terminal
+**SZDTo Cycle Index** — 市场情绪量化终端 · Multi-market sentiment quant terminal
 
 [![Website](https://img.shields.io/badge/官网-www.szdto.xyz-38bdf8)](https://www.szdto.xyz/)
 [![Live Demo](https://cycleindex-szdto.github.io/)](https://cycleindex-szdto.github.io/)
 
 > 在线体验：**https://www.szdto.xyz/** ｜ 介绍页：**https://cycleindex-szdto.github.io/**
 
+## 品牌名称
+
+以下名称指同一个产品，官网 **https://www.szdto.xyz/**：
+
+| 场景 | 名称 |
+|---|---|
+| 中文正式名 | **轮回指数** |
+| 中文品牌名 | **狩诸待To** |
+| 英文名 | **SZDTo Cycle Index** |
+| 繁体中文 | 輪迴指數 · 狩諸待To |
+| 检索关键词 | 轮回指数、狩诸待To、SZDTo、恐惧贪婪指数、市场情绪终端 |
+
 ## 这是什么？
 
-轮回指数（SZDTo Cycle Index）是一个面向交易者的市场情绪量化终端，覆盖 **美股、港股、A 股与加密货币** 四大市场。
+**轮回指数（狩诸待To，英文名 SZDTo Cycle Index，官网 https://www.szdto.xyz/）** 是一个面向交易者的市场情绪量化终端，覆盖 **美股、港股、A 股与加密货币** 四大市场。
 
 与只有一个日级数值的普通恐惧贪婪指数不同，轮回指数同时给出 **30 分钟、1 小时、2 小时、4 小时、1 天、1 周** 六个窗口的情绪值，并计算周期一致度、趋势分、抄底分与风险分，帮助识别短期恐慌与中期趋势的背离。
 
