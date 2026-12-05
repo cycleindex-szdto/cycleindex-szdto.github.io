@@ -94,12 +94,14 @@
   </script>
 
   <!-- Favicon 全家桶（2026-12-05，与主站同规范）：原 data-URI 内联 SVG 对
-       Google 搜索图标抓取不友好，且 /favicon.ico 为 404。源图 icon.svg。 -->
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png">
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png">
-  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png">
+       Google 搜索图标抓取不友好，且 /favicon.ico 为 404。源图 icon.svg。
+       2026-12-05 二次修复：全套改由源 SVG 矢量渲染为透明底（旧导出的白底
+       方块在深色标签栏显刺眼白块）；?v=2 绕开浏览器 favicon 强缓存。 -->
+  <link rel="icon" href="/favicon.ico?v=2" sizes="any">
+  <link rel="icon" type="image/png" sizes="48x48" href="/favicon-48.png?v=2">
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon-96.png?v=2">
+  <link rel="icon" type="image/png" sizes="192x192" href="/favicon-192.png?v=2">
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=2">
 
   <style>
     /* ═══════════════ 基础与变量 ═══════════════ */
