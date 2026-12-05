@@ -1460,10 +1460,24 @@
         if (!SNAP) return;
         var d = SNAP;
 
-        /* 头部截至时间：数据自带时间戳，宁可显示旧的，不显示错的 */
+        /* 头部截至时间：数据为北京时间 RFC3339 时刻，按浏览器本地时区格式化并标注
+           实际 UTC 偏移（与主站「后端直出时刻、前端本地化」口径一致）；
+           解析失败时退回原始串——宁可显示旧的，不显示错的 */
         var updated = document.getElementById('snapUpdated');
         if (updated && d.updated_at) {
-          updated.textContent = d.updated_at.slice(0, 16).replace('T', ' ') + ' (UTC+8)';
+          var dt = new Date(d.updated_at);
+          if (!isNaN(dt.getTime())) {
+            var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+            var offMin = -dt.getTimezoneOffset(); // 东区为正
+            var absMin = Math.abs(offMin);
+            var tz = offMin === 0 ? 'UTC'
+              : 'UTC' + (offMin > 0 ? '+' : '-') + Math.floor(absMin / 60)
+                + (absMin % 60 ? ':' + pad(absMin % 60) : '');
+            updated.textContent = dt.getFullYear() + '-' + pad(dt.getMonth() + 1) + '-' + pad(dt.getDate())
+              + ' ' + pad(dt.getHours()) + ':' + pad(dt.getMinutes()) + ' (' + tz + ')';
+          } else {
+            updated.textContent = d.updated_at.slice(0, 16).replace('T', ' ');
+          }
         }
 
         /* ① BTC 主读数：大数字 + 档位词 + 标尺光点（业界 Fear & Greed 惯用口径） */
