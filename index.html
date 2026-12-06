@@ -1116,6 +1116,7 @@
         'snap.mUS': '美股', 'snap.mHK': '港股', 'snap.mCN': 'A 股',
         'snap.mSG': '新加坡', 'snap.mCRYPTO': '加密货币',
         'snap.l0': '极恐', 'snap.l1': '恐惧', 'snap.l2': '中性', 'snap.l3': '贪婪', 'snap.l4': '极贪',
+        'snap.t0': '极冷', 'snap.t1': '较冷', 'snap.t2': '温和', 'snap.t3': '较热', 'snap.t4': '极热',
         'snap.limUp': '涨停', 'snap.limDown': '跌停',
         'snap.bigUp': '大涨 ≥10%', 'snap.bigDown': '大跌 ≤-10%'
       };
@@ -1208,6 +1209,8 @@
         'snap.l2': "Neutral",
         'snap.l3': "Greed",
         'snap.l4': "Extreme Greed",
+        'snap.t0': "Ex. Cold", 'snap.t1': "Cold", 'snap.t2': "Neutral",
+        'snap.t3': "Hot", 'snap.t4': "Ex. Heat",
         's3l': "Sentiment windows · 30m to 1w",
         's4u': "languages",
         's4l': "Simplified · Traditional · English",
@@ -1333,6 +1336,8 @@
         'snap.l2': "中性",
         'snap.l3': "貪婪",
         'snap.l4': "極貪",
+        'snap.t0': "極冷", 'snap.t1': "較冷", 'snap.t2': "溫和",
+        'snap.t3': "較熱", 'snap.t4': "極熱",
         's3l': "情緒週期 · 30m 至 1w",
         's4u': "語言",
         's4l': "簡體 · 繁體 · English",
@@ -1454,8 +1459,11 @@
         var i = window.__szdtoI18n;
         return i ? i.lang : 'zh';
       }
-      /* 贪恐五档（与官网口径一致）：0-24 极恐 · 25-44 恐惧 · 45-55 中性 · 56-75 贪婪 · 76-100 极贪 */
-      function lvl(v) { return v <= 24 ? 0 : v <= 44 ? 1 : v <= 55 ? 2 : v <= 75 ? 3 : 4; }
+      /* 贪恐五档（与主站 getGradeTitle 口径一致，等宽 20 分档）：
+         <20 极恐 · 20-39 恐惧 · 40-59 中性 · 60-79 贪婪 · ≥80 极贪。
+         2026-12-06 修正：旧实现误用 CNN 的 25/45/56/76 分档，
+         导致 43、57 等主站显示「中性」的读数被标成恐惧/贪婪。 */
+      function lvl(v) { return v >= 80 ? 4 : v >= 60 ? 3 : v >= 40 ? 2 : v >= 20 ? 1 : 0; }
       /* 五档色 = 站点色带渐变端点色（与主读数标尺/温度条同源，不另立色板） */
       var GRADE_COLORS = ['#f87171', '#fb923c', '#fbbf24', '#a3e635', '#34d399'];
       function gradeColor(v) { return GRADE_COLORS[lvl(v)]; }
@@ -1553,7 +1561,7 @@
               + '<span class="tp-track"><i class="tp-fill" style="width:' + Math.max(2, Math.min(100, v))
               + '%;background:' + c2 + '"></i></span>'
               + '<span class="tp-v" style="color:' + c2 + '">' + v + '</span>'
-              + '<span class="tp-grade" style="color:' + c2 + '">' + esc(t('snap.l' + lvl(v))) + '</span>'
+              + '<span class="tp-grade" style="color:' + c2 + '">' + esc(t('snap.t' + lvl(v))) + '</span>'
               + '</a>';
           });
           tpEl.innerHTML = o;
