@@ -427,6 +427,20 @@
     .bd-bar .d { background: var(--down); }
     .bd-lim { font-family: var(--mono); font-size: 11px; color: var(--muted); padding: 0 0 6px 78px; }
 
+    /* 快照可点击块（2026-12-05）：BTC 主读数 / 温度行 / 指数卡 / 涨跌行
+       整块跳主站详情页——继承原排版与配色，悬停才显示指针与高亮，
+       避免静态展示页出现"满屏链接"的观感 */
+    a.snap-focus, a.tp-row, a.fg-tile, a.bd-row {
+      text-decoration: none; color: inherit; cursor: pointer;
+      transition: background-color 0.2s ease;
+      border-radius: 8px;
+    }
+    a.snap-focus { display: flex; }
+    a.tp-row:hover, a.bd-row:hover { background: rgba(56, 189, 248, 0.06); }
+    a.fg-tile:hover { background: rgba(56, 189, 248, 0.06); }
+    a.snap-focus:hover { border-color: var(--border-hi); }
+    .fg-tile:hover .fg-name, .tp-row:hover .tp-m, .bd-row:hover .bd-m { color: var(--accent); }
+
     /* ═══════════════ 迭代历程（与官方站关于页同源）═══════════════ */
     /* max-width 是阅读行宽约束，必须配 margin auto 居中——否则整块贴左、右侧留空 */
     .tl-section { padding: 66px 28px 40px; max-width: 860px; margin: 0 auto; }
@@ -524,6 +538,22 @@
       transition: opacity 0.25s ease;
     }
     .card:hover .card-zoom { opacity: 1; }
+
+    /* 卡片跳主站按钮（2026-12-05）：悬停显现、独立于全卡点击放大层
+       （z-index 高于 .card-open 的 5，点击只跳转不触发灯箱） */
+    .card-go {
+      position: absolute; right: 14px; bottom: 14px; z-index: 6;
+      display: inline-flex; align-items: center; gap: 6px;
+      font-family: var(--mono); font-size: 12px; letter-spacing: 0.06em;
+      color: #cfe7fb; text-decoration: none;
+      background: rgba(7, 11, 20, 0.78);
+      border: 1px solid rgba(148, 163, 184, 0.28);
+      border-radius: 7px; padding: 8px 13px;
+      backdrop-filter: blur(8px); -webkit-backdrop-filter: blur(8px);
+      opacity: 0; transition: opacity 0.25s ease, border-color 0.2s ease, color 0.2s ease;
+    }
+    .card:hover .card-go, .card-go:focus-visible { opacity: 1; }
+    .card-go:hover { border-color: var(--border-hi); color: #fff; }
 
     .card-info {
       display: flex; align-items: baseline; justify-content: space-between; gap: 14px;
@@ -704,9 +734,9 @@
       .lb-next { right: 10px; }
     }
 
-    /* 触屏设备（无论宽度）常显放大角标 */
+    /* 触屏设备（无论宽度）常显放大角标与跳转按钮 */
     @media (hover: none) {
-      .card-zoom { opacity: 1; }
+      .card-zoom, .card-go { opacity: 1; }
     }
 
     /* 减弱动态效果偏好 */
@@ -785,7 +815,7 @@
 
       <!-- ① 宏观层：BTC 主读数 + 全球市场温度 -->
       <div class="snap-top">
-        <div class="snap-focus">
+        <a class="snap-focus" href="https://www.szdto.xyz/markets/temperature?market=CRYPTO" target="_blank" rel="noopener">
           <span class="snap-focus-label">BTC · <span data-i18n="snap.fgLabel">恐惧贪婪</span></span>
           <span class="snap-focus-value" id="snapGaugeValue">—</span>
           <span class="snap-focus-grade" id="snapGaugeGrade">—</span>
@@ -797,7 +827,7 @@
             <span>50</span>
             <span data-i18n="snap.greed">贪婪</span>
           </div>
-        </div>
+        </a>
         <div class="snap-temp-body">
           <div class="snap-col-title" data-i18n="snap.temp">全球市场温度</div>
           <div id="snapTemp"></div>
@@ -805,7 +835,7 @@
       </div>
 
       <!-- ② 标的层：六周期轮回盘矩阵（30m/1h/2h/4h/1d/1w） -->
-      <div class="snap-col-title snap-fg-title" data-i18n="snap.fg">标的情绪 · 六周期轮回盘</div>
+      <div class="snap-col-title snap-fg-title" data-i18n="snap.fg">指数情绪 · 六周期轮回盘</div>
       <div class="snap-fg-grid" id="snapFg"></div>
 
       <!-- ③ 宽度层：涨跌结构双向条 -->
@@ -840,7 +870,7 @@
   <main class="gallery-section wrap" id="gallery">
     <div class="section-head">
       <h2 class="section-title" data-i18n="sec.title">终端功能一览</h2>
-      <p class="section-desc" data-i18n="sec.desc">真实界面实截 · 点击任意截图可放大查看</p>
+      <p class="section-desc" data-i18n="sec.desc">真实界面实截 · 点击放大 · 按钮直达主站</p>
     </div>
 
     <div class="gallery">
@@ -849,6 +879,7 @@
         <div class="card-shot">
           <img src="images/home-market.png" data-i18n-alt="c1alt" alt="市场总览页：道琼斯、标普、恒生、上证等指数卡与多市场宽度面板" loading="lazy" />
           <span class="card-zoom"><span data-i18n="zoom">⤢ 放大</span></span>
+          <a class="card-go" href="https://www.szdto.xyz/home" target="_blank" rel="noopener" data-i18n="card.openSite">打开主站 ↗</a>
         </div>
         <figcaption class="card-info">
           <span class="card-title" data-i18n="c1t"><span class="card-no">01</span>市场总览</span>
@@ -860,6 +891,7 @@
         <div class="card-shot">
           <img src="images/reincarnation-cycle.png" data-i18n-alt="c2alt" alt="轮回盘页面：行业轮动块（主线分与涨跌幅）及多市场宽度面板" loading="lazy" />
           <span class="card-zoom"><span data-i18n="zoom">⤢ 放大</span></span>
+          <a class="card-go" href="https://www.szdto.xyz/home" target="_blank" rel="noopener" data-i18n="card.openSite">打开主站 ↗</a>
         </div>
         <figcaption class="card-info">
           <span class="card-title" data-i18n="c2t"><span class="card-no">02</span>轮回盘</span>
@@ -871,6 +903,7 @@
         <div class="card-shot">
           <img src="images/greedfear-list.png" data-i18n-alt="c3alt" alt="合约贪恐排行页：交易对列表，含 24H 贪恐、5m 贪恐、涨跌与量比" loading="lazy" />
           <span class="card-zoom"><span data-i18n="zoom">⤢ 放大</span></span>
+          <a class="card-go" href="https://www.szdto.xyz/greedfear/futures" target="_blank" rel="noopener" data-i18n="card.openSite">打开主站 ↗</a>
         </div>
         <figcaption class="card-info">
           <span class="card-title" data-i18n="c3t"><span class="card-no">03</span>合约贪恐排行</span>
@@ -882,6 +915,7 @@
         <div class="card-shot">
           <img src="images/stock-kline.png" data-i18n-alt="c4alt" alt="长和(000001)股票K线页：日线蜡烛图与贪恐历史统计区间" loading="lazy" />
           <span class="card-zoom"><span data-i18n="zoom">⤢ 放大</span></span>
+          <a class="card-go" href="https://www.szdto.xyz/stock/kline/000001.HK" target="_blank" rel="noopener" data-i18n="card.openSite">打开主站 ↗</a>
         </div>
         <figcaption class="card-info">
           <span class="card-title" data-i18n="c4t"><span class="card-no">04</span>股票 K 线终端</span>
@@ -893,6 +927,7 @@
         <div class="card-shot">
           <img src="images/crypto-kline.png" data-i18n-alt="c5alt" alt="BTC USDT 加密货币K线页：蜡烛图、贪恐仪表与市场总览" loading="lazy" />
           <span class="card-zoom"><span data-i18n="zoom">⤢ 放大</span></span>
+          <a class="card-go" href="https://www.szdto.xyz/crypto/kline/BTCUSDT" target="_blank" rel="noopener" data-i18n="card.openSite">打开主站 ↗</a>
         </div>
         <figcaption class="card-info">
           <span class="card-title" data-i18n="c5t"><span class="card-no">05</span>加密货币终端</span>
@@ -904,6 +939,7 @@
         <div class="card-shot">
           <img src="images/market-mainline.png" data-i18n-alt="c6alt" alt="主线板块页：A 股行业主线分排行表，含涨跌结构、强势股 TOP3" loading="lazy" />
           <span class="card-zoom"><span data-i18n="zoom">⤢ 放大</span></span>
+          <a class="card-go" href="https://www.szdto.xyz/markets/mainline" target="_blank" rel="noopener" data-i18n="card.openSite">打开主站 ↗</a>
         </div>
         <figcaption class="card-info">
           <span class="card-title" data-i18n="c6t"><span class="card-no">06</span>主线板块</span>
@@ -915,6 +951,7 @@
         <div class="card-shot">
           <img src="images/market-sectors.png" data-i18n-alt="c7alt" alt="行业板块体系页：概念、行业、地域三维板块列表与板块指数" loading="lazy" />
           <span class="card-zoom"><span data-i18n="zoom">⤢ 放大</span></span>
+          <a class="card-go" href="https://www.szdto.xyz/markets/sectors" target="_blank" rel="noopener" data-i18n="card.openSite">打开主站 ↗</a>
         </div>
         <figcaption class="card-info">
           <span class="card-title" data-i18n="c7t"><span class="card-no">07</span>行业板块体系</span>
@@ -926,6 +963,7 @@
         <div class="card-shot">
           <img src="images/global-search.png" data-i18n-alt="c8alt" alt="全局搜索弹窗：输入关键词后展示股票、ETF、合约等跨市场结果" loading="lazy" />
           <span class="card-zoom"><span data-i18n="zoom">⤢ 放大</span></span>
+          <a class="card-go" href="https://www.szdto.xyz/home" target="_blank" rel="noopener" data-i18n="card.openSite">打开主站 ↗</a>
         </div>
         <figcaption class="card-info">
           <span class="card-title" data-i18n="c8t"><span class="card-no">08</span>全局搜索</span>
@@ -937,6 +975,7 @@
         <div class="card-shot">
           <img src="images/market-temperature.png" data-i18n-alt="c9alt" alt="市场温度页：温度仪表盘、涨停跌停结构、历史走势" loading="lazy" />
           <span class="card-zoom"><span data-i18n="zoom">⤢ 放大</span></span>
+          <a class="card-go" href="https://www.szdto.xyz/markets/temperature" target="_blank" rel="noopener" data-i18n="card.openSite">打开主站 ↗</a>
         </div>
         <figcaption class="card-info">
           <span class="card-title" data-i18n="c9t"><span class="card-no">09</span>市场温度</span>
@@ -948,6 +987,7 @@
         <div class="card-shot">
           <img src="images/market-breadth.png" data-i18n-alt="c10alt" alt="市场宽度页：涨跌家数指标卡、宽度趋势图与历史数据" loading="lazy" />
           <span class="card-zoom"><span data-i18n="zoom">⤢ 放大</span></span>
+          <a class="card-go" href="https://www.szdto.xyz/markets/breadth" target="_blank" rel="noopener" data-i18n="card.openSite">打开主站 ↗</a>
         </div>
         <figcaption class="card-info">
           <span class="card-title" data-i18n="c10t"><span class="card-no">10</span>市场宽度</span>
@@ -959,6 +999,7 @@
         <div class="card-shot">
           <img src="images/backtest.png" data-i18n-alt="c11alt" alt="策略回测页：BTC、ETH、SOL 等回测记录与持仓状态、收益" loading="lazy" />
           <span class="card-zoom"><span data-i18n="zoom">⤢ 放大</span></span>
+          <a class="card-go" href="https://www.szdto.xyz/backtest-history" target="_blank" rel="noopener" data-i18n="card.openSite">打开主站 ↗</a>
         </div>
         <figcaption class="card-info">
           <span class="card-title" data-i18n="c11t"><span class="card-no">11</span>策略回测</span>
@@ -1093,8 +1134,9 @@
         's1u': 'Markets', 's1l': 'US · HK · CN · Crypto',
         's2l': 'Industry mainline tracking',
         'sec.title': 'Terminal Modules',
-        'sec.desc': 'Real product screenshots · Click any to enlarge',
+        'sec.desc': 'Real product screenshots · Click to enlarge · Button opens the live page',
         'zoom': '⤢ Zoom',
+        'card.openSite': 'Open site ↗',
         'c1t': 'Market Overview', 'c1d': 'Global indices & multi-market breadth structure on one screen',
         'c2t': 'Cycle Board', 'c2d': 'Industry rotation panorama: mainline scores & breadth at a glance',
         'c3t': 'Futures F&G Ranking', 'c3d': '24H / 5m dual-window fear & greed ratings at a glance',
@@ -1149,7 +1191,7 @@
         'snap.neutral': "Neutral",
         'snap.greed': "Greed",
         'snap.fgLabel': "Fear & Greed",
-        'snap.fg': "Sentiment · Six-period cycle board",
+        'snap.fg': "Index Sentiment · Six-period cycle board",
         'snap.breadth': "Breadth",
         'snap.temp': "Global market temperature",
         'snap.mUS': "US",
@@ -1217,8 +1259,9 @@
         's1u': '市場', 's1l': '美股 · 港股 · A 股 · 加密貨幣',
         's2l': '行業主線強度追蹤',
         'sec.title': '終端功能一覽',
-        'sec.desc': '真實介面實截 · 點擊任意截圖可放大查看',
+        'sec.desc': '真實介面實截 · 點擊放大 · 按鈕直達主站',
         'zoom': '⤢ 放大',
+        'card.openSite': '打開主站 ↗',
         'c1t': '市場總覽', 'c1d': '全球指數與市場寬度：六地指數卡 + 多市場漲跌結構一屏縱覽',
         'c2t': '輪迴盤', 'c2d': '行業輪動全景：主線分排行與漲跌結構，多市場寬度同屏',
         'c3t': '合約貪恐排行', 'c3d': '24H / 5m 雙週期貪恐評級排行，極恐到極貪一目瞭然',
@@ -1273,7 +1316,7 @@
         'snap.neutral': "中性",
         'snap.greed': "貪婪",
         'snap.fgLabel': "恐懼貪婪",
-        'snap.fg': "標的情緒 · 六週期輪迴盤",
+        'snap.fg': "指數情緒 · 六週期輪迴盤",
         'snap.breadth': "漲跌結構",
         'snap.temp': "全球市場溫度",
         'snap.mUS': "美股",
@@ -1503,13 +1546,15 @@
             var v = d.temperature[m];
             if (typeof v !== 'number') return;
             var c2 = gradeColor(v);
-            o += '<div class="tp-row">'
+            /* 整行跳主站该市场温度详情页（2026-12-05） */
+            o += '<a class="tp-row" href="https://www.szdto.xyz/markets/temperature?market=' + encodeURIComponent(m)
+              + '" target="_blank" rel="noopener">'
               + '<span class="tp-m">' + esc(t('snap.m' + m)) + '</span>'
               + '<span class="tp-track"><i class="tp-fill" style="width:' + Math.max(2, Math.min(100, v))
               + '%;background:' + c2 + '"></i></span>'
               + '<span class="tp-v" style="color:' + c2 + '">' + v + '</span>'
               + '<span class="tp-grade" style="color:' + c2 + '">' + esc(t('snap.l' + lvl(v))) + '</span>'
-              + '</div>';
+              + '</a>';
           });
           tpEl.innerHTML = o;
         }
@@ -1525,13 +1570,15 @@
             items.forEach(function (it) {
               if (typeof it.g_1d !== 'number') return;
               var c3 = gradeColor(it.g_1d);
-              html += '<div class="fg-tile">' + ringSVG(it)
+              /* 整卡跳主站指数详情页（2026-12-05） */
+              html += '<a class="fg-tile" href="https://www.szdto.xyz/stock/kline/'
+                + encodeURIComponent(it.symbol) + '?nowInterval=1d" target="_blank" rel="noopener">' + ringSVG(it)
                 + '<div class="fg-info">'
                 + '<div class="fg-line1"><span class="fg-name">' + esc(nameOf(it)) + '</span>'
                 + '<span class="fg-val" style="color:' + c3 + '">' + Math.round(it.g_1d) + '</span>'
                 + '<span class="fg-grade" style="color:' + c3 + '">' + esc(t('snap.l' + lvl(it.g_1d))) + '</span></div>'
                 + '<div class="fg-periods">' + periodsText(it) + '</div>'
-                + '</div></div>';
+                + '</div></a>';
             });
             html += '</div>';
           });
@@ -1547,12 +1594,14 @@
             if (!b) return;
             var total = (b.up || 0) + (b.down || 0);
             var upPct = total > 0 ? (b.up / total * 100) : 50;
-            bout += '<div class="bd-row">'
+            /* 整行跳主站该市场宽度详情页（2026-12-05） */
+            bout += '<a class="bd-row" href="https://www.szdto.xyz/markets/breadth?market=' + encodeURIComponent(m)
+              + '" target="_blank" rel="noopener">'
               + '<span class="bd-m">' + esc(t('snap.m' + m)) + '</span>'
               + '<span class="bd-nums"><span class="bd-up">↑' + b.up + '</span> <span class="bd-down">↓' + b.down + '</span></span>'
               + '<span class="bd-bar"><i class="u" style="width:' + upPct.toFixed(1) + '%"></i>'
               + '<i class="d" style="width:' + (100 - upPct).toFixed(1) + '%"></i></span>'
-              + '</div>';
+              + '</a>';
             /* 脚注按市场口径：A 股看停板（涨停/跌停，按板块规则判定）；
                港美无停板制度，看强势家数（涨/跌幅超过 10%，与主站"强势"徽标同口径）。
                旧快照无 up_gt10 字段时港美不显示脚注（前端兼容降级）。 */
