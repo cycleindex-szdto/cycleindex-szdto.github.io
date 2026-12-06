@@ -353,50 +353,42 @@
     .snap-live:hover { text-decoration: underline; }
     .snap-col-title { font-size: 12px; font-weight: 600; color: var(--muted); letter-spacing: 0.1em; margin-bottom: 12px; }
 
-    /* ① 左：BTC 主读数（大数字 + 满宽情绪色带 + 白点）；右：五市场温度 */
-    .snap-top { display: grid; grid-template-columns: 300px 1fr; gap: 36px; margin-top: 24px; align-items: start; }
-    .snap-focus {
+    /* ① 全球市场温度：五市场同款卡片并排（2026-12-06 取代 BTC 主读数 + 温度列表；
+       BTC 贪恐与「加密货币」温度同值，合并为一张卡片） */
+    .snap-temp-head { display: flex; align-items: baseline; gap: 12px; margin-top: 24px; }
+    .snap-temp-head .snap-col-title { margin-bottom: 0; }
+    .snap-temp-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 10px; }
+    .temp-card {
       display: flex; flex-direction: column;
       background: rgba(56, 189, 248, 0.05);
       border: 1px solid var(--border);
       border-radius: 14px;
-      padding: 18px 22px 16px;
+      padding: 16px 18px 15px;
+      text-decoration: none; color: inherit;
+      transition: border-color 0.2s ease, background-color 0.2s ease;
     }
-    .snap-focus-label { font-size: 11px; color: var(--muted); font-weight: 600; letter-spacing: 0.12em; }
-    .snap-focus-value {
-      font-family: var(--mono); font-size: 58px; line-height: 1.05; font-weight: 800;
-      letter-spacing: -0.02em; margin-top: 8px; font-variant-numeric: tabular-nums;
+    .temp-card:hover { border-color: var(--border-hi); background: rgba(56, 189, 248, 0.09); }
+    .temp-card-name { font-size: 12px; color: var(--muted); font-weight: 600; letter-spacing: 0.08em; }
+    .temp-card-value {
+      font-family: var(--mono); font-size: 40px; line-height: 1.1; font-weight: 800;
+      letter-spacing: -0.02em; margin-top: 4px; font-variant-numeric: tabular-nums;
     }
-    .snap-focus-grade { font-size: 13px; font-weight: 700; margin-top: 2px; }
-    .snap-focus-scale {
-      position: relative; height: 10px; border-radius: 99px; margin-top: 18px;
+    .temp-card-grade { font-size: 12px; font-weight: 700; margin-top: 2px; }
+    .temp-card-scale {
+      position: relative; height: 8px; border-radius: 99px; margin-top: 14px;
       background: linear-gradient(90deg, #f87171 0%, #fb923c 25%, #fbbf24 50%, #a3e635 75%, #34d399 100%);
     }
-    .snap-focus-dot {
-      position: absolute; top: 50%; left: 50%;
-      width: 18px; height: 18px; border-radius: 50%;
+    .temp-card-scale i {
+      position: absolute; top: 50%; width: 14px; height: 14px; border-radius: 50%;
       background: #fff; border: 3px solid var(--bg);
       transform: translate(-50%, -50%);
-      box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.22), 0 0 18px rgba(255, 255, 255, 0.45);
       transition: left 0.6s cubic-bezier(0.22, 1, 0.36, 1);
     }
-    .snap-focus-ends { display: flex; justify-content: space-between; font-size: 11px; color: var(--muted); margin-top: 9px; }
 
-    /* 温度行：市场名 | 轨道条(档位色填充) | 数值 | 档位词 */
-    .snap-temp-body { display: flex; flex-direction: column; justify-content: center; height: 100%; }
-    .tp-row {
-      display: grid; grid-template-columns: 76px 1fr 36px 68px;
-      align-items: center; gap: 14px; padding: 7px 0; font-size: 13px;
-    }
-    .tp-m { color: var(--text); }
-    .tp-track { height: 7px; border-radius: 99px; background: rgba(148, 163, 184, 0.14); overflow: hidden; }
-    .tp-fill { display: block; height: 100%; border-radius: 99px; width: 0; transition: width 0.7s cubic-bezier(0.22, 1, 0.36, 1); }
-    .tp-v { font-family: var(--mono); font-size: 16px; font-weight: 700; text-align: right; font-variant-numeric: tabular-nums; }
-    .tp-grade { font-size: 11px; font-weight: 600; text-align: right; white-space: nowrap; }
-
-    /* ② 标的情绪 · 六周期轮回盘：三市场列，列内三只 tile（环 + 名称/数值 + 六周期小字） */
+    /* ② 市场情绪 · 六周期轮回盘：四市场列（US/HK/CN/CRYPTO），列内三只 tile
+       （环 + 名称/数值 + 六周期小字；合约周期为 30m/2h/6h/12h/1d/1w） */
     .snap-fg-title { margin-top: 32px; }
-    .snap-fg-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px 30px; }
+    .snap-fg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 26px; }
     .fg-mkt-name { font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: 0.08em; margin: 6px 0 2px; }
     .fg-tile {
       display: flex; align-items: center; gap: 14px;
@@ -427,19 +419,15 @@
     .bd-bar .d { background: var(--down); }
     .bd-lim { font-family: var(--mono); font-size: 11px; color: var(--muted); padding: 0 0 6px 78px; }
 
-    /* 快照可点击块（2026-12-05）：BTC 主读数 / 温度行 / 指数卡 / 涨跌行
-       整块跳主站详情页——继承原排版与配色，悬停才显示指针与高亮，
-       避免静态展示页出现"满屏链接"的观感 */
-    a.snap-focus, a.tp-row, a.fg-tile, a.bd-row {
+    /* 快照可点击块（2026-12-05）：指数/合约卡、涨跌行整块跳主站详情页——
+       继承原排版与配色，悬停才显示指针与高亮，避免静态展示页出现"满屏链接" */
+    a.fg-tile, a.bd-row {
       text-decoration: none; color: inherit; cursor: pointer;
       transition: background-color 0.2s ease;
       border-radius: 8px;
     }
-    a.snap-focus { display: flex; }
-    a.tp-row:hover, a.bd-row:hover { background: rgba(56, 189, 248, 0.06); }
-    a.fg-tile:hover { background: rgba(56, 189, 248, 0.06); }
-    a.snap-focus:hover { border-color: var(--border-hi); }
-    .fg-tile:hover .fg-name, .tp-row:hover .tp-m, .bd-row:hover .bd-m { color: var(--accent); }
+    a.bd-row:hover, a.fg-tile:hover { background: rgba(56, 189, 248, 0.06); }
+    .fg-tile:hover .fg-name, .bd-row:hover .bd-m { color: var(--accent); }
 
     /* ═══════════════ 迭代历程（与官方站关于页同源）═══════════════ */
     /* max-width 是阅读行宽约束，必须配 margin auto 居中——否则整块贴左、右侧留空 */
@@ -699,19 +687,18 @@
 
     /* ═══════════════ 响应式 ═══════════════ */
     @media (max-width: 960px) {
-      .snap-top { grid-template-columns: 1fr; gap: 22px; }
-      .snap-focus-scale { margin-top: 18px; }
+      .snap-temp-grid { grid-template-columns: repeat(3, 1fr); }
       .snap-fg-grid { grid-template-columns: 1fr 1fr; }
       .bd-row { grid-template-columns: 64px 106px 1fr; }
     }
     @media (max-width: 540px) {
       .snapshot-band { padding: 20px 16px 22px; }
       .snap-live { margin-left: 0; }
+      .snap-temp-grid { grid-template-columns: repeat(2, 1fr); }
+      .temp-card-value { font-size: 34px; }
       .snap-fg-grid { grid-template-columns: 1fr; gap: 0; }
-      .snap-focus-value { font-size: 46px; }
       .fg-periods { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 14px; row-gap: 2px; }
       .bd-row { grid-template-columns: 56px 96px 1fr; gap: 10px; }
-      .tp-row { grid-template-columns: 62px 1fr 32px 62px; gap: 10px; }
     }
 
     @media (max-width: 960px) {
@@ -813,29 +800,14 @@
         <a class="snap-live" href="https://www.szdto.xyz/" target="_blank" rel="noopener" data-i18n="snap.live">查看实时数据 ↗</a>
       </div>
 
-      <!-- ① 宏观层：BTC 主读数 + 全球市场温度 -->
-      <div class="snap-top">
-        <a class="snap-focus" href="https://www.szdto.xyz/markets/temperature?market=CRYPTO" target="_blank" rel="noopener">
-          <span class="snap-focus-label">BTC · <span data-i18n="snap.fgLabel">恐惧贪婪</span></span>
-          <span class="snap-focus-value" id="snapGaugeValue">—</span>
-          <span class="snap-focus-grade" id="snapGaugeGrade">—</span>
-          <div class="snap-focus-scale" aria-hidden="true">
-            <span class="snap-focus-dot" id="snapGaugeDot" style="left:50%"></span>
-          </div>
-          <div class="snap-focus-ends">
-            <span data-i18n="snap.fear">恐惧</span>
-            <span>50</span>
-            <span data-i18n="snap.greed">贪婪</span>
-          </div>
-        </a>
-        <div class="snap-temp-body">
-          <div class="snap-col-title" data-i18n="snap.temp">全球市场温度</div>
-          <div id="snapTemp"></div>
-        </div>
+      <!-- ① 宏观层：全球市场温度五卡（美股/港股/新加坡/A股/加密货币） -->
+      <div class="snap-temp-head">
+        <div class="snap-col-title" data-i18n="snap.temp">全球市场温度</div>
       </div>
+      <div class="snap-temp-grid" id="snapTemp"></div>
 
-      <!-- ② 标的层：六周期轮回盘矩阵（30m/1h/2h/4h/1d/1w） -->
-      <div class="snap-col-title snap-fg-title" data-i18n="snap.fg">指数情绪 · 六周期轮回盘</div>
+      <!-- ② 标的层：六周期轮回盘矩阵（股票 30m/1h/2h/4h/1d/1w；合约 30m/2h/6h/12h/1d/1w） -->
+      <div class="snap-col-title snap-fg-title" data-i18n="snap.fg">市场情绪 · 六周期轮回盘</div>
       <div class="snap-fg-grid" id="snapFg"></div>
 
       <!-- ③ 宽度层：涨跌结构双向条 -->
@@ -1192,7 +1164,7 @@
         'snap.neutral': "Neutral",
         'snap.greed': "Greed",
         'snap.fgLabel': "Fear & Greed",
-        'snap.fg': "Index Sentiment · Six-period cycle board",
+        'snap.fg': "Market Sentiment · Six-period cycle board",
         'snap.breadth': "Breadth",
         'snap.temp': "Global market temperature",
         'snap.mUS': "US",
@@ -1319,7 +1291,7 @@
         'snap.neutral': "中性",
         'snap.greed': "貪婪",
         'snap.fgLabel': "恐懼貪婪",
-        'snap.fg': "指數情緒 · 六週期輪迴盤",
+        'snap.fg': "市場情緒 · 六週期輪迴盤",
         'snap.breadth': "漲跌結構",
         'snap.temp': "全球市場溫度",
         'snap.mUS': "美股",
@@ -1474,19 +1446,26 @@
       function esc(s) { return String(s).replace(/[&<>"']/g, function (c) {
         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
 
-      /* 六周期口径：与主站股票轮回盘一致（IndexCard: 30m/1h/2h/4h/1d/1w） */
-      var RING_PERIODS = [
+      /* 六周期口径（2026-12-06）：
+         股票 = 主站 IndexCard 口径 30m/1h/2h/4h/1d/1w；
+         合约 = 主站合约 Dashboard 口径 30m/2h/6h/12h/1d/1w（字段 g_6h/g_12h） */
+      var STOCK_PERIODS = [
         ['30m', 'g_30m'], ['1h', 'g_1h'], ['2h', 'g_2h'],
         ['4h', 'g_4h'], ['1d', 'g_1d'], ['1w', 'g_1w']
       ];
+      var CRYPTO_PERIODS = [
+        ['30m', 'g_30m'], ['2h', 'g_2h'], ['6h', 'g_6h'],
+        ['12h', 'g_12h'], ['1d', 'g_1d'], ['1w', 'g_1w']
+      ];
+      function periodsOf(m) { return m === 'CRYPTO' ? CRYPTO_PERIODS : STOCK_PERIODS; }
 
       /* 迷你轮回盘（手写 SVG，零依赖）：六个 60° 扇区，径向条从内圈向外生长，
          条长 = 贪恐值 / 110（与主站 RadialBar domain [0,110] 同口径）；
          周期缺失时不画条、只留轨道——兼容只有 1d/1w 的旧快照数据。 */
-      function ringSVG(it) {
+      function ringSVG(it, m) {
         var INNER = 16, OUTER = 46, W = 13, span = OUTER - INNER;
         var parts = '';
-        RING_PERIODS.forEach(function (p, i) {
+        periodsOf(m).forEach(function (p, i) {
           var v = it[p[1]];
           var track = '<rect x="43.5" y="' + (50 - OUTER) + '" width="' + W + '" height="' + span
             + '" rx="4" fill="rgba(148,163,184,0.18)"/>';
@@ -1503,8 +1482,8 @@
 
       /* 六周期小字行：形在环上，值在字上（82px 环放不下周期标签）。
          每组一个 span——窄屏换行时组不拆开（避免 "1w 66" 的 66 单独掉行） */
-      function periodsText(it) {
-        return RING_PERIODS.map(function (p) {
+      function periodsText(it, m) {
+        return periodsOf(m).map(function (p) {
           var v = it[p[1]];
           return '<span class="fg-p"><em>' + p[0] + '</em>' + (typeof v === 'number' ? Math.round(v) : '–') + '</span>';
         }).join('');
@@ -1534,19 +1513,9 @@
           }
         }
 
-        /* ① BTC 主读数：大数字 + 档位词 + 标尺光点（业界 Fear & Greed 惯用口径） */
-        var btc = d.temperature && d.temperature.CRYPTO;
-        var dot = document.getElementById('snapGaugeDot');
-        var valEl = document.getElementById('snapGaugeValue');
-        var gradeEl = document.getElementById('snapGaugeGrade');
-        if (typeof btc === 'number') {
-          var cc = gradeColor(btc);
-          if (dot) dot.style.left = Math.max(1, Math.min(99, btc)) + '%';
-          if (valEl) { valEl.textContent = btc; valEl.style.color = cc; }
-          if (gradeEl) { gradeEl.textContent = t('snap.l' + lvl(btc)); gradeEl.style.color = cc; }
-        }
-
-        /* ② 市场温度：五行 = 名称 | 档位色填充条 | 数值 | 档位词 */
+        /* ① 全球市场温度：五张同款卡片并排（美股/港股/新加坡/A股/加密货币），
+          大数字 + 档位词 + 五档标尺光点；整卡跳该市场温度详情页。
+          加密货币卡即原 BTC 主读数（两者同值），2026-12-06 合并 */
         var tpEl = document.getElementById('snapTemp');
         if (tpEl && d.temperature) {
           var tm = ['US', 'HK', 'SG', 'CN', 'CRYPTO'], o = '';
@@ -1554,23 +1523,23 @@
             var v = d.temperature[m];
             if (typeof v !== 'number') return;
             var c2 = gradeColor(v);
-            /* 整行跳主站该市场温度详情页（2026-12-05） */
-            o += '<a class="tp-row" href="https://www.szdto.xyz/markets/temperature?market=' + encodeURIComponent(m)
+            o += '<a class="temp-card" href="https://www.szdto.xyz/markets/temperature?market=' + encodeURIComponent(m)
               + '" target="_blank" rel="noopener">'
-              + '<span class="tp-m">' + esc(t('snap.m' + m)) + '</span>'
-              + '<span class="tp-track"><i class="tp-fill" style="width:' + Math.max(2, Math.min(100, v))
-              + '%;background:' + c2 + '"></i></span>'
-              + '<span class="tp-v" style="color:' + c2 + '">' + v + '</span>'
-              + '<span class="tp-grade" style="color:' + c2 + '">' + esc(t('snap.t' + lvl(v))) + '</span>'
+              + '<span class="temp-card-name">' + esc(t('snap.m' + m)) + '</span>'
+              + '<span class="temp-card-value" style="color:' + c2 + '">' + v + '</span>'
+              + '<span class="temp-card-grade" style="color:' + c2 + '">' + esc(t('snap.t' + lvl(v))) + '</span>'
+              + '<span class="temp-card-scale" aria-hidden="true">'
+              + '<i style="left:' + Math.max(1, Math.min(99, v)) + '%"></i></span>'
               + '</a>';
           });
           tpEl.innerHTML = o;
         }
 
-        /* ③ 标的情绪：三市场列，每列前三只 tile（环 + 1d 主值 + 六周期小字） */
+        /* ③ 市场情绪：四市场列（US/HK/CN/CRYPTO），每列前三只 tile
+           （环 + 1d 主值 + 六周期小字）；指数跳指数详情页、合约跳合约 K 线。 */
         var fgEl = document.getElementById('snapFg');
         if (fgEl && d.fear_greed) {
-          var mkts = ['US', 'HK', 'CN'], html = '';
+          var mkts = ['US', 'HK', 'CN', 'CRYPTO'], html = '';
           mkts.forEach(function (m) {
             var items = d.fear_greed[m] || [];
             if (!items.length) return;
@@ -1578,14 +1547,15 @@
             items.forEach(function (it) {
               if (typeof it.g_1d !== 'number') return;
               var c3 = gradeColor(it.g_1d);
-              /* 整卡跳主站指数详情页（2026-12-05） */
-              html += '<a class="fg-tile" href="https://www.szdto.xyz/stock/kline/'
-                + encodeURIComponent(it.symbol) + '?nowInterval=1d" target="_blank" rel="noopener">' + ringSVG(it)
+              var href = m === 'CRYPTO'
+                ? 'https://www.szdto.xyz/crypto/kline/' + encodeURIComponent(it.symbol)
+                : 'https://www.szdto.xyz/stock/kline/' + encodeURIComponent(it.symbol) + '?nowInterval=1d';
+              html += '<a class="fg-tile" href="' + href + '" target="_blank" rel="noopener">' + ringSVG(it, m)
                 + '<div class="fg-info">'
                 + '<div class="fg-line1"><span class="fg-name">' + esc(nameOf(it)) + '</span>'
                 + '<span class="fg-val" style="color:' + c3 + '">' + Math.round(it.g_1d) + '</span>'
                 + '<span class="fg-grade" style="color:' + c3 + '">' + esc(t('snap.l' + lvl(it.g_1d))) + '</span></div>'
-                + '<div class="fg-periods">' + periodsText(it) + '</div>'
+                + '<div class="fg-periods">' + periodsText(it, m) + '</div>'
                 + '</div></a>';
             });
             html += '</div>';

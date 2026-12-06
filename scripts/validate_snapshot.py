@@ -8,7 +8,7 @@
 import json
 import sys
 
-FG_MARKETS = ("US", "HK", "CN")
+FG_MARKETS = ("US", "HK", "CN", "CRYPTO")
 TEMP_MARKETS = ("US", "HK", "SG", "CN", "CRYPTO")
 
 
