@@ -1546,15 +1546,17 @@
             html += '<div class="fg-mkt"><div class="fg-mkt-name">' + esc(t('snap.m' + m)) + '</div>';
             items.forEach(function (it) {
               if (typeof it.g_1d !== 'number') return;
-              var c3 = gradeColor(it.g_1d);
+              /* 取整后再判档：避免 19.56 显示成 20 却按原值判「极恐」的自相矛盾 */
+              var v1d = Math.round(it.g_1d);
+              var c3 = gradeColor(v1d);
               var href = m === 'CRYPTO'
                 ? 'https://www.szdto.xyz/crypto/kline/' + encodeURIComponent(it.symbol)
                 : 'https://www.szdto.xyz/stock/kline/' + encodeURIComponent(it.symbol) + '?nowInterval=1d';
               html += '<a class="fg-tile" href="' + href + '" target="_blank" rel="noopener">' + ringSVG(it, m)
                 + '<div class="fg-info">'
                 + '<div class="fg-line1"><span class="fg-name">' + esc(nameOf(it)) + '</span>'
-                + '<span class="fg-val" style="color:' + c3 + '">' + Math.round(it.g_1d) + '</span>'
-                + '<span class="fg-grade" style="color:' + c3 + '">' + esc(t('snap.l' + lvl(it.g_1d))) + '</span></div>'
+                + '<span class="fg-val" style="color:' + c3 + '">' + v1d + '</span>'
+                + '<span class="fg-grade" style="color:' + c3 + '">' + esc(t('snap.l' + lvl(v1d))) + '</span></div>'
                 + '<div class="fg-periods">' + periodsText(it, m) + '</div>'
                 + '</div></a>';
             });
