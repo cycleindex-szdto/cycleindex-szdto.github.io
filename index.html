@@ -357,7 +357,7 @@
        BTC 贪恐与「加密货币」温度同值，合并为一张卡片） */
     .snap-temp-head { display: flex; align-items: baseline; gap: 12px; margin-top: 24px; }
     .snap-temp-head .snap-col-title { margin-bottom: 0; }
-    .snap-temp-grid { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; margin-top: 10px; }
+    .snap-temp-grid { display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 12px; margin-top: 10px; }
     .temp-card {
       display: flex; flex-direction: column;
       background: rgba(56, 189, 248, 0.05);
@@ -388,7 +388,10 @@
     /* ② 市场情绪 · 六周期轮回盘：四市场列（US/HK/CN/CRYPTO），列内三只 tile
        （环 + 名称/数值 + 六周期小字；合约周期为 30m/2h/6h/12h/1d/1w） */
     .snap-fg-title { margin-top: 32px; }
-    .snap-fg-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px 26px; }
+    /* minmax(0, 1fr)：强制四列等分——纯 1fr 的最小尺寸是 min-content，
+       英文长名（Dow Jones Industrial Average）会把 US 列撑宽并顶出容器 */
+    .snap-fg-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 8px 26px; }
+    .fg-mkt, .fg-tile { min-width: 0; }
     .fg-mkt-name { font-size: 12px; color: var(--accent); font-weight: 700; letter-spacing: 0.08em; margin: 6px 0 2px; }
     .fg-tile {
       display: flex; align-items: center; gap: 14px;
@@ -688,7 +691,7 @@
     /* ═══════════════ 响应式 ═══════════════ */
     @media (max-width: 960px) {
       .snap-temp-grid { grid-template-columns: repeat(3, 1fr); }
-      .snap-fg-grid { grid-template-columns: 1fr 1fr; }
+      .snap-fg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .bd-row { grid-template-columns: 64px 106px 1fr; }
     }
     @media (max-width: 540px) {
@@ -696,7 +699,7 @@
       .snap-live { margin-left: 0; }
       .snap-temp-grid { grid-template-columns: repeat(2, 1fr); }
       .temp-card-value { font-size: 34px; }
-      .snap-fg-grid { grid-template-columns: 1fr; gap: 0; }
+      .snap-fg-grid { grid-template-columns: minmax(0, 1fr); gap: 0; }
       .fg-periods { display: grid; grid-template-columns: repeat(3, auto); justify-content: start; column-gap: 14px; row-gap: 2px; }
       .bd-row { grid-template-columns: 56px 96px 1fr; gap: 10px; }
     }
@@ -1554,7 +1557,7 @@
                 : 'https://www.szdto.xyz/stock/kline/' + encodeURIComponent(it.symbol) + '?nowInterval=1d';
               html += '<a class="fg-tile" href="' + href + '" target="_blank" rel="noopener">' + ringSVG(it, m)
                 + '<div class="fg-info">'
-                + '<div class="fg-line1"><span class="fg-name">' + esc(nameOf(it)) + '</span>'
+                + '<div class="fg-line1"><span class="fg-name" title="' + esc(nameOf(it)) + '">' + esc(nameOf(it)) + '</span>'
                 + '<span class="fg-val" style="color:' + c3 + '">' + v1d + '</span>'
                 + '<span class="fg-grade" style="color:' + c3 + '">' + esc(t('snap.l' + lvl(v1d))) + '</span></div>'
                 + '<div class="fg-periods">' + periodsText(it, m) + '</div>'
