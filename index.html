@@ -331,7 +331,7 @@
     .stat-val .u { font-size: max(12px, 0.6em); color: var(--accent); margin-left: 2px; }
     .stat-label { font-size: 13px; color: var(--muted); margin-top: 6px; letter-spacing: 0.05em; }
 
-    /* ═══════════════ 每日快照带（官方站每日 08:00 聚合，GitHub Actions 落盘）
+    /* ═══════════════ 每日快照带（A股/港股/美股收盘后分别经 GitHub Actions 落盘）
        三带结构：① BTC 主读数 + 市场温度（宏观） ② 六周期轮回盘矩阵（标的）
        ③ 涨跌结构。核心视觉语言 = 0-100 情绪色带（红→橙→黄→绿），
        与站点 gauge 同源；色值取站点五段渐变端点，不另起炉灶。 ═══════════════ */
@@ -794,7 +794,7 @@
     </div>
   </header>
 
-  <!-- ═══ 每日快照带（data/snapshot.json 由 GitHub Actions 每日 08:00 拉官方站聚合落盘）═══ -->
+  <!-- ═══ 每日快照带（data/snapshot.json 由 GitHub Actions 在 A股/港股/美股收盘后分别拉官方站聚合落盘）═══ -->
   <section class="snapshot-section wrap" id="snapshot" aria-label="每日市场快照">
     <div class="snapshot-band" id="snapBand" hidden>
       <div class="snapshot-head">
@@ -1420,7 +1420,7 @@
   </script>
 
   <script>
-    /* ═══ 每日快照：拉取本站 data/snapshot.json（GitHub Actions 每日 08:00 落盘）═══
+    /* ═══ 每日快照：拉取本站 data/snapshot.json（GitHub Actions 在 A股/港股/美股收盘后分别落盘）═══
        失败静默保持隐藏——宁可没有快照，不显示错的数据；截至时间来自数据本身 */
     (function () {
       var SNAP = null, band = document.getElementById('snapBand');
